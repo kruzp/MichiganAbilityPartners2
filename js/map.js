@@ -468,5 +468,128 @@
     });
   });
 
+
+  /* Representative Payee intake — PREVIEW MOCKUP (nothing leaves the browser) */
+  var IN = $("[data-intake]");
+  if (IN) (function () {
+    var form = $(".intake__form", IN), panes = $$("[data-pane]", IN), steps = $$("[data-go]", IN);
+    var prev = $("[data-prev]", IN), next = $("[data-next]", IN), msg = $("[data-msg]", form), cur = 0;
+    var caseId = "PY-27-" + String(Math.floor(1000 + Math.random() * 9000));
+    var COLORS = ["#5A4FBF", "#0E6A7A", "#8C86D8", "#7DB5C2", "#A8432E", "#B87810", "#3A4652"];
+    function ord(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+    function num(v) { var n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; }
+    function val(n) { var el = form.elements[n]; return el ? (el.value || "").trim() : ""; }
+    function radio(n) { var r = $('input[name="' + n + '"]:checked', form); return r ? r.value : ""; }
+    function bills() {
+      return $$("[data-bill]", IN).map(function (b) {
+        return { name: $("[data-b-name]", b).value.trim() || "Bill", amt: num($("[data-b-amt]", b).value), due: Math.min(31, Math.max(0, parseInt($("[data-b-due]", b).value, 10) || 0)) };
+      }).filter(function (b) { return b.amt > 0; });
+    }
+    function docs() {
+      return $$("[data-doc]", IN).map(function (d) { var r = $("input:checked", d); return { k: d.dataset.doc, name: d.dataset.docName, v: r ? r.value : "" }; });
+    }
+    function data() {
+      return { who: radio("who"), ref: val("referrer"), name: val("name"), phone: val("phone"), county: val("county"), contact: val("contact"),
+        ben: $$('input[name="ben"]:checked', form).map(function (c) { return c.value; }), amount: num(val("amount")), payday: val("payday"), req: radio("req"),
+        bills: bills(), docs: docs() };
+    }
+
+    function render() {
+      var d = data(), $id = function (k) { return $("[data-cf-" + k + "]", IN); };
+      $id("id").textContent = caseId;
+      $id("name").textContent = d.name || "New applicant";
+      var meta = [d.county ? d.county + " County".replace("Somewhere else County", "outside service area") : "", d.phone].filter(Boolean);
+      if (d.who === "ref") meta.push("Referred" + (d.ref ? " by " + d.ref : ""));
+      $id("meta").textContent = meta.join(" · ") || "County · phone";
+      var out = d.bills.reduce(function (a, b) { return a + b.amt; }, 0), inc = d.amount, left = inc - out;
+      $id("income").textContent = money(Math.round(inc)) + " in" + (d.ben.length ? " · " + d.ben.join(", ") : "");
+      var total = Math.max(inc, out) || 1, bar = $id("bar"), lg = $id("legend");
+      bar.innerHTML = d.bills.map(function (b, i) { return '<span style="flex-grow:' + (b.amt / total) + ';background:' + COLORS[i % COLORS.length] + '" title="' + esc(b.name) + '"></span>'; }).join("") +
+        (left > 0 ? '<span style="flex-grow:' + (left / total) + ';background:#16202A"></span>' : "");
+      lg.innerHTML = d.bills.length || inc ? d.bills.map(function (b, i) { return '<li><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(b.name) + " " + money(Math.round(b.amt)) + "</li>"; }).join("") +
+        (left > 0 ? '<li><i style="background:#16202A"></i>Spending money</li>' : "") : '<li><i style="background:var(--paper-3)"></i>Add income and bills to build the budget</li>';
+      var lf = $id("left"); lf.textContent = inc ? (left < 0 ? "−" : "") + money(Math.abs(Math.round(left))) : "—"; lf.classList.toggle("is-neg", left < 0);
+      var cal = $id("cal"), pd = (d.payday.match(/\d/) && !/Wednesday/.test(d.payday)) ? parseInt(d.payday.match(/\d+/)[0], 10) : null;
+      cal.innerHTML = [1, 10, 20, 31].map(function (t) { return '<span class="cf__tick" style="left:' + ((t - 1) / 30 * 100) + '%">' + t + "</span>"; }).join("") +
+        (pd ? '<span class="cf__pin cf__pin--pay" style="left:' + ((pd - 1) / 30 * 100) + '%" title="Benefits arrive"></span>' : "") +
+        d.bills.filter(function (b) { return b.due; }).map(function (b, i) { return '<span class="cf__pin" style="left:' + ((b.due - 1) / 30 * 100) + '%;background:' + COLORS[d.bills.indexOf(b) % COLORS.length] + '" title="' + esc(b.name) + " due " + b.due + '"></span>'; }).join("");
+      var LBL = { have: ["Uploaded", "ok"], bring: ["Bringing", "bring"], na: ["Needs help", "need"], "": ["Not answered", ""] };
+      $id("docs").innerHTML = d.docs.map(function (x) { var l = LBL[x.v]; return "<li><span>" + esc(x.name) + '</span><em class="' + l[1] + '">' + l[0] + "</em></li>"; }).join("");
+      $id("docn").textContent = d.docs.filter(function (x) { return x.v === "have" || x.v === "bring"; }).length + " of " + d.docs.length + " ready";
+      var flags = [];
+      var rent = d.bills.filter(function (b) { return /rent/i.test(b.name); })[0];
+      if (inc && left < 0) flags.push(["warn", "Bills are " + money(Math.round(-left)) + " more than income. Review the budget at the first meeting."]);
+      if (inc && rent && rent.amt / inc > 0.6) flags.push(["warn", "Rent is " + Math.round(rent.amt / inc * 100) + "% of income. High housing-cost burden, so watch for eviction risk."]);
+      if (d.req === "Yes, SSA or VA told them") flags.push(["", "Payee required by SSA or VA. Prioritize this case."]);
+      if (d.county === "Somewhere else") flags.push(["warn", "Outside MAP's five-county area. Refer out."]);
+      if (pd && rent && rent.due && rent.due < pd) flags.push(["", "Rent is due on the " + ord(rent.due) + ", before benefits arrive on the " + ord(pd) + ". Hold rent a month ahead."]);
+      var need = d.docs.filter(function (x) { return x.v === "na"; });
+      if (need.length) flags.push(["", "Help needed getting: " + need.map(function (x) { return x.name.toLowerCase(); }).join(", ") + "."]);
+      $id("flags").innerHTML = flags.map(function (f) { return '<li class="' + f[0] + '">' + esc(f[1]) + "</li>"; }).join("");
+    }
+
+    function review() {
+      var d = data(), out = d.bills.reduce(function (a, b) { return a + b.amt; }, 0);
+      var rows = [["Applicant", (d.name || "—") + (d.who === "ref" ? " (referral" + (d.ref ? " from " + d.ref : "") + ")" : ""), 0],
+        ["Contact", [d.phone, d.contact].filter(Boolean).join(" · ") || "—", 0], ["County", d.county || "—", 0],
+        ["Benefits", (d.ben.join(", ") || "—") + (d.amount ? " · " + money(Math.round(d.amount)) + "/mo" : ""), 1], ["Payee required", d.req, 1],
+        ["Monthly bills", d.bills.length ? d.bills.length + " bills · " + money(Math.round(out)) : "None listed", 2],
+        ["Documents", d.docs.filter(function (x) { return x.v; }).length + " of 5 answered", 3]];
+      $("[data-review]", IN).innerHTML = "<dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + ' <button type="button" data-go="' + r[2] + '">Edit</button></dd>'; }).join("") + "</dl>";
+      $$("[data-review] [data-go]", IN).forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.go); }); });
+    }
+
+    function check(i) {
+      if (i === 0 && !val("name")) return "Add the applicant's name so the payee team knows who to call.";
+      if (i === 0 && !val("phone")) return "Add a phone number so MAP can reach you.";
+      if (i === 1 && !data().ben.length) return "Choose at least one kind of benefit.";
+      return "";
+    }
+    function go(i, init) {
+      i = Math.max(0, Math.min(panes.length - 1, i));
+      msg.classList.remove("is-on");
+      for (var k = cur; k < i; k++) { var e = check(k); if (e) { i = k; if (k !== cur) break; showMsg(form, e, true); return; } }
+      cur = i;
+      panes.forEach(function (p, k) { p.classList.toggle("is-on", k === i); });
+      steps.forEach(function (s, k) { if (k === i) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); s.classList.toggle("is-done", k < i); });
+      $(".isteps", IN).style.setProperty("--ip", i / (panes.length - 1));
+      prev.disabled = i === 0;
+      next.innerHTML = i === panes.length - 1 ? "Submit application" : "Next " + ARR_SVG;
+      $("[data-stepn]", IN).textContent = "Stop " + (i + 1) + " of " + panes.length;
+      if (i === panes.length - 1) review();
+      if (!init) {
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: "smooth", block: "start" });
+        var lg = $("legend", panes[i]); if (lg) { lg.setAttribute("tabindex", "-1"); lg.focus({ preventScroll: true }); }
+      }
+    }
+    var ARR_SVG = next.innerHTML.replace(/^Next\s*/, "");
+    steps.forEach(function (s) { s.addEventListener("click", function () { go(+s.dataset.go); }); });
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () {
+      var e = check(cur); if (e) { showMsg(form, e, true); return; }
+      if (cur < panes.length - 1) { go(cur + 1); return; }
+      var oks = $$("[data-sign-ok]", form).every(function (c) { return c.checked; });
+      if (!oks || !val("sign")) { showMsg(form, "Check both boxes and type your name to sign.", true); return; }
+      msg.classList.remove("is-on");
+      var d = data(), m = $("[data-intake-done]");
+      $("[data-done-id]", m).textContent = caseId;
+      $("[data-done-list]", m).innerHTML = ["Bring your photo ID to the first meeting", "Bring any documents marked “I'll bring it”"]
+        .concat(d.docs.some(function (x) { return x.v === "na"; }) ? ["Your payee will help with the documents you don't have yet"] : [])
+        .map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      openModal(m);
+    });
+    $("[data-print]") && $("[data-print]").addEventListener("click", function () { closeModal($("[data-intake-done]")); setTimeout(function () { window.print(); }, 100); });
+
+    $$('input[name="who"]', form).forEach(function (r) { r.addEventListener("change", function () { $("[data-ref]", IN).hidden = radio("who") !== "ref"; }); });
+    $("[data-b-add]", IN).addEventListener("click", function () {
+      var row = document.createElement("div"); row.className = "bill"; row.setAttribute("data-bill", "");
+      row.innerHTML = '<input aria-label="Bill name" placeholder="Bill name" data-b-name><span class="bill__amt"><i>$</i><input aria-label="Amount per month" inputmode="decimal" placeholder="0" data-b-amt></span><span class="bill__due"><i>Due day</i><input aria-label="Due day of month" inputmode="numeric" maxlength="2" data-b-due></span><button type="button" class="bill__x" data-b-del aria-label="Remove bill">×</button>';
+      $("[data-bills]", IN).appendChild(row); $("[data-b-name]", row).focus(); render();
+    });
+    IN.addEventListener("click", function (e) { var x = e.target.closest("[data-b-del]"); if (x) { x.closest("[data-bill]").remove(); render(); } });
+    form.addEventListener("input", render); form.addEventListener("change", render);
+    render(); go(0, true);
+  })();
+
   $$("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();

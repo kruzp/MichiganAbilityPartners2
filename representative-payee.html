@@ -103,15 +103,147 @@
     <ol class="stops" data-stops><span class="stops__rail" aria-hidden="true"></span><li><div><h3>You're matched with a payee</h3><p>One dedicated MAP representative payee who knows your situation.</p></div></li><li><div><h3>Bring your bills to the first meeting</h3><p>Copies of your essential bills — rent, utilities, anything recurring.</p></div></li><li><div><h3>Build a budget together</h3><p>We draft a preliminary budget with you, not for you.</p></div></li><li><div><h3>Essentials paid first</h3><p>Your SSA or SSI check comes to MAP. Rent, utilities and food are paid, then you receive your personal spending money.</p></div></li><li><div><h3>Adjust as life changes</h3><p>Regular meetings keep the budget current. Every dollar is recorded.</p></div></li></ol>
   </div>
 </section>
+<section class="sec sec--tight" style="--c:var(--l-payee)">
+  <div class="wrap">
+    <div class="fin">
+      <div class="fin__head">
+        <div class="kicker rv">MAP Financial Services</div>
+        <h2 class="h-l rv" style="margin:1rem 0 1.25rem">At the heart of eviction prevention.</h2>
+        <p class="rv">Keeping someone housed takes more than a roof. It takes steady money management. MAP helps participants secure their benefits and manage income, rent, utilities and housing costs so every bill is paid accurately and on time.</p>
+      </div>
+      <div class="fin__grid"><div class="fin__i rv"><span class="mono">01</span><h3>Representative Payee</h3><p>MAP receives your benefits as your SSA-approved payee and makes sure the essentials are covered.</p></div><div class="fin__i rv"><span class="mono">02</span><h3>Bill Payment</h3><p>Rent, utilities and housing costs are paid accurately and on time, every month.</p></div><div class="fin__i rv"><span class="mono">03</span><h3>Budgeting</h3><p>A written budget built with you, adjusted as your income or bills change.</p></div><div class="fin__i rv"><span class="mono">04</span><h3>Financial Coaching</h3><p>One-on-one help securing your benefits, repairing credit and planning ahead.</p></div></div>
+    </div>
+  </div>
+</section><section class="sec sec--alt" id="intake" style="--c:var(--l-payee)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">Online intake · Preview</div>
+      <h2 class="h-l rv">Apply from home in about ten minutes.</h2>
+      <p class="lede rv" style="max-width:52ch">Five short stops. Skip the trip to an office and the paper form, and come to your first meeting with a budget already started.</p>
+    </div>
+    <div class="pnote rv" role="note"><b class="mono">Preview for MAP</b><span>This is a working mockup. Nothing typed here leaves the browser. At launch, each finished intake goes straight to the payee team as a ready-to-use case file, so no one has to retype a paper form.</span></div>
+    <div class="intake" data-intake>
+      <form class="intake__form" novalidate onsubmit="return false">
+        <ol class="isteps" aria-label="Intake progress">
+          <li><button type="button" data-go="0" aria-current="step"><i>01</i><span>About you</span></button></li>
+          <li><button type="button" data-go="1"><i>02</i><span>Benefits</span></button></li>
+          <li><button type="button" data-go="2"><i>03</i><span>Bills</span></button></li>
+          <li><button type="button" data-go="3"><i>04</i><span>Documents</span></button></li>
+          <li><button type="button" data-go="4"><i>05</i><span>Review</span></button></li>
+        </ol>
 
+        <fieldset class="ipane is-on" data-pane="0">
+          <legend class="h-m">Who is this application for?</legend>
+          <div class="seg seg--lg" role="radiogroup" aria-label="Who is applying">
+            <label><input type="radio" name="who" value="self" checked><span>Myself</span></label>
+            <label><input type="radio" name="who" value="ref"><span>Someone I'm referring</span></label>
+          </div>
+          <div class="form" style="margin-top:1.5rem">
+            <div class="field full" data-ref hidden><label for="i-ref">Your name and agency</label><input id="i-ref" name="referrer" placeholder="Name, agency"><small>Caseworkers, doctors and SSA staff can refer someone.</small></div>
+            <div class="field"><label for="i-name">Applicant's full name</label><input id="i-name" name="name" autocomplete="name"></div>
+            <div class="field"><label for="i-phone">Best phone number</label><input id="i-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="i-county">County</label><select id="i-county" name="county"><option value="">Choose…</option><option>Washtenaw</option><option>Jackson</option><option>Livingston</option><option>Oakland</option><option>Wayne</option><option>Somewhere else</option></select></div>
+            <div class="field"><label for="i-contact">Best way to reach you</label><select id="i-contact" name="contact"><option>Phone call</option><option>Text message</option><option>Email</option><option>Through my caseworker</option></select></div>
+          </div>
+          <p class="muted ifine">We never ask for a Social Security number online. Your payee collects it in person.</p>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="1">
+          <legend class="h-m">What benefits do you receive?</legend>
+          <div class="ichk">
+            <label><input type="checkbox" name="ben" value="SSDI"><span><b>Social Security (SSDI)</b><small>Disability or retirement</small></span></label>
+            <label><input type="checkbox" name="ben" value="SSI"><span><b>SSI</b><small>Supplemental Security Income</small></span></label>
+            <label><input type="checkbox" name="ben" value="VA"><span><b>VA benefits</b><small>Compensation or pension</small></span></label>
+            <label><input type="checkbox" name="ben" value="Other"><span><b>Other income</b><small>Work, child support, other</small></span></label>
+          </div>
+          <div class="form" style="margin-top:1.5rem">
+            <div class="field"><label for="i-amt">Total each month</label><input id="i-amt" name="amount" inputmode="decimal" placeholder="$"><small>A close estimate is fine.</small></div>
+            <div class="field"><label for="i-payday">Usually arrives on</label><select id="i-payday" name="payday"><option>The 3rd</option><option>The 1st</option><option>2nd Wednesday</option><option>3rd Wednesday</option><option>4th Wednesday</option><option>Not sure</option></select></div>
+            <div class="field full"><span class="flbl">Has Social Security or the VA said you need a payee?</span>
+              <div class="seg" role="radiogroup" aria-label="Payee required">
+                <label><input type="radio" name="req" value="Yes, SSA or VA told them"><span>Yes, they told me</span></label>
+                <label><input type="radio" name="req" value="No, choosing a payee"><span>No, I'm choosing this</span></label>
+                <label><input type="radio" name="req" value="Not sure" checked><span>Not sure</span></label>
+              </div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="2">
+          <legend class="h-m">Which bills come every month?</legend>
+          <p class="muted" style="margin:.5rem 0 1.25rem">Add the amount and the day each bill is due. Leave a row blank or remove it if it doesn't apply.</p>
+          <div class="bills" data-bills><div class="bill" data-bill><input aria-label="Bill name" value="Rent" data-b-name><span class="bill__amt"><i>$</i><input aria-label="Rent amount per month" inputmode="decimal" placeholder="0" data-b-amt></span><span class="bill__due"><i>Due day</i><input aria-label="Rent due day of month" inputmode="numeric" maxlength="2" value="1" data-b-due></span><button type="button" class="bill__x" data-b-del aria-label="Remove Rent">×</button></div><div class="bill" data-bill><input aria-label="Bill name" value="Electric" data-b-name><span class="bill__amt"><i>$</i><input aria-label="Electric amount per month" inputmode="decimal" placeholder="0" data-b-amt></span><span class="bill__due"><i>Due day</i><input aria-label="Electric due day of month" inputmode="numeric" maxlength="2" value="15" data-b-due></span><button type="button" class="bill__x" data-b-del aria-label="Remove Electric">×</button></div><div class="bill" data-bill><input aria-label="Bill name" value="Gas / heat" data-b-name><span class="bill__amt"><i>$</i><input aria-label="Gas / heat amount per month" inputmode="decimal" placeholder="0" data-b-amt></span><span class="bill__due"><i>Due day</i><input aria-label="Gas / heat due day of month" inputmode="numeric" maxlength="2" value="20" data-b-due></span><button type="button" class="bill__x" data-b-del aria-label="Remove Gas / heat">×</button></div><div class="bill" data-bill><input aria-label="Bill name" value="Phone" data-b-name><span class="bill__amt"><i>$</i><input aria-label="Phone amount per month" inputmode="decimal" placeholder="0" data-b-amt></span><span class="bill__due"><i>Due day</i><input aria-label="Phone due day of month" inputmode="numeric" maxlength="2" value="10" data-b-due></span><button type="button" class="bill__x" data-b-del aria-label="Remove Phone">×</button></div></div>
+          <button type="button" class="tlink addbill" data-b-add>+ Add another bill</button>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="3">
+          <legend class="h-m">Documents for your first meeting.</legend>
+          <p class="muted" style="margin:.5rem 0 1.25rem">Upload a photo from your phone, or tell us you'll bring it. Missing something? Apply anyway, and we'll help you get it.</p>
+          <div class="docs"><div class="doc" data-doc="id" data-doc-name="Photo ID"><div><b>Photo ID</b><small>State ID, driver's license or passport</small></div><div class="seg" role="radiogroup" aria-label="Photo ID"><label><input type="radio" name="doc-id" value="have"><span>Upload</span></label><label><input type="radio" name="doc-id" value="bring"><span>I'll bring it</span></label><label><input type="radio" name="doc-id" value="na"><span>Don't have</span></label></div></div><div class="doc" data-doc="award" data-doc-name="Benefit award letter"><div><b>Benefit award letter</b><small>From Social Security, SSI or the VA</small></div><div class="seg" role="radiogroup" aria-label="Benefit award letter"><label><input type="radio" name="doc-award" value="have"><span>Upload</span></label><label><input type="radio" name="doc-award" value="bring"><span>I'll bring it</span></label><label><input type="radio" name="doc-award" value="na"><span>Don't have</span></label></div></div><div class="doc" data-doc="lease" data-doc-name="Lease or rent agreement"><div><b>Lease or rent agreement</b><small>Shows your rent amount and landlord</small></div><div class="seg" role="radiogroup" aria-label="Lease or rent agreement"><label><input type="radio" name="doc-lease" value="have"><span>Upload</span></label><label><input type="radio" name="doc-lease" value="bring"><span>I'll bring it</span></label><label><input type="radio" name="doc-lease" value="na"><span>Don't have</span></label></div></div><div class="doc" data-doc="bills" data-doc-name="Recent bills"><div><b>Recent bills</b><small>One of each recurring bill you listed</small></div><div class="seg" role="radiogroup" aria-label="Recent bills"><label><input type="radio" name="doc-bills" value="have"><span>Upload</span></label><label><input type="radio" name="doc-bills" value="bring"><span>I'll bring it</span></label><label><input type="radio" name="doc-bills" value="na"><span>Don't have</span></label></div></div><div class="doc" data-doc="ssa11" data-doc-name="SSA payee paperwork"><div><b>SSA payee paperwork</b><small>Only if Social Security has already asked for a payee</small></div><div class="seg" role="radiogroup" aria-label="SSA payee paperwork"><label><input type="radio" name="doc-ssa11" value="have"><span>Upload</span></label><label><input type="radio" name="doc-ssa11" value="bring"><span>I'll bring it</span></label><label><input type="radio" name="doc-ssa11" value="na"><span>Don't have</span></label></div></div></div>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="4">
+          <legend class="h-m">Last stop: check and sign.</legend>
+          <div class="ireview" data-review></div>
+          <div class="ichk ichk--1" style="margin-top:1.5rem">
+            <label><input type="checkbox" name="ok1" data-sign-ok><span><b>The information above is true to the best of my knowledge.</b></span></label>
+            <label><input type="checkbox" name="ok2" data-sign-ok><span><b>MAP may contact me about this application.</b><small>MAP keeps your information private and uses it only to provide payee services.</small></span></label>
+          </div>
+          <div class="field" style="margin-top:1.25rem;max-width:420px"><label for="i-sign">Type your full name to sign</label><input id="i-sign" name="sign" autocomplete="name"></div>
+        </fieldset>
+
+        <div class="form__msg" data-msg role="status"></div>
+        <div class="inav">
+          <button type="button" class="btn btn--ghost" data-prev>Back</button>
+          <span class="mono inav__n" data-stepn>Stop 1 of 5</span>
+          <button type="button" class="btn btn--teal" data-next>Next <svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </form>
+
+      <aside class="casefile" aria-label="Case file preview">
+        <div class="casefile__band"><span>Case file · Payee team view</span><span data-cf-id>PY-27-····</span></div>
+        <div class="casefile__body">
+          <div class="cf__who"><b data-cf-name>New applicant</b><span data-cf-meta>County · phone</span></div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Monthly budget</span><span data-cf-income>$0 in</span></div>
+            <div class="cf__bar" data-cf-bar></div>
+            <ul class="cf__legend" data-cf-legend></ul>
+            <div class="cf__left"><span>Personal spending money</span><b data-cf-left>—</b></div>
+          </div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Payment calendar</span><span>Day of the month</span></div>
+            <div class="cf__cal" data-cf-cal></div>
+          </div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Documents</span><span data-cf-docn>0 of 5 ready</span></div>
+            <ul class="cf__docs" data-cf-docs></ul>
+          </div>
+          <ul class="cf__flags" data-cf-flags></ul>
+        </div>
+        <p class="casefile__foot">This is what MAP's team sees, built as the applicant types. No retyping and no math by hand.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="modal" data-intake-done hidden>
+  <div class="modal__box idone" role="dialog" aria-modal="true" aria-labelledby="id-title">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <div class="kicker" style="color:var(--l-payee)">Application received · Preview</div>
+    <h2 class="h-m" id="id-title" style="margin:.75rem 0 1rem">You're on the line.</h2>
+    <p>Your case number is <b class="mono" data-done-id></b>. A MAP payee will reach out to set up your first meeting.</p>
+    <ul class="checks" style="margin-top:1rem" data-done-list></ul>
+    <p class="muted" style="font-size:.9rem;margin-top:1.25rem">Preview only: nothing was sent. At launch, this case file goes to MAP's payee team automatically.</p>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem"><button class="btn" type="button" data-print>Print my summary</button><button class="btn btn--ghost" type="button" data-close>Done</button></div>
+  </div>
+</div>
 <section class="sec" id="apply" style="--c:var(--l-payee)">
   <div class="wrap">
     <div class="board" style="--c:var(--l-payee)">
   <div class="board__main">
     <div class="kicker">Board here · Accepting applications now</div>
     <h2 class="h-m">Apply any time.</h2>
-    <p>Print the application, fill it out, and bring it to either office — or call and we'll walk you through it.</p>
-    <div class="board__acts"><a class="btn btn--paper" href="https://www.mapagency.org/representativepayee">Get the application <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="tel:+17349756880">Call Ann Arbor</a></div>
+    <p>Apply online in about ten minutes, or print the paper application and bring it to either office. You can also call, and we'll walk you through it.</p>
+    <div class="board__acts"><a class="btn btn--paper" href="#intake">Apply online <svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="https://www.mapagency.org/representativepayee">Paper application <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a></div>
   </div>
   <div class="board__side">
     <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
@@ -141,7 +273,7 @@
     <div class="ftr__top">
       <div class="ftr__brand">
         <a class="logo-chip" href="index.html"><img src="https://static.wixstatic.com/media/412849_9ab34fd9edca444ca0d706979eb10a3b~mv2.png/v1/fit/w_600,h_276,al_c/map-logo.png" width="600" height="276" alt="MAP — Michigan Ability Partners" loading="lazy"></a>
-        <p>Partnering with Veterans and people with disabilities on their own path to self-sufficiency — since 1985.</p>
+        <p class="mono" style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:.6rem">People · Opportunity · Stronger Tomorrows</p><p>Partnering with Veterans and people with disabilities on their own path to self-sufficiency, since 1985.</p>
         <a class="btn btn--paper" href="https://secure.qgiv.com/for/michiganabilitypartners/">Donate <svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="ftr__social">
           <a href="https://www.facebook.com/Michigan-Ability-Partners-143128830800/" aria-label="MAP on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.4 10 6.4v2.1H8v3.8h2V22h4v-9.7h2.8l.4-3.8z"/></svg></a>

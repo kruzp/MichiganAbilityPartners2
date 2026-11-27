@@ -203,7 +203,7 @@ def footer():
     <div class="ftr__top">
       <div class="ftr__brand">
         <a class="logo-chip" href="index.html"><img src="{LOGO}" width="600" height="276" alt="MAP — Michigan Ability Partners" loading="lazy"></a>
-        <p>Partnering with Veterans and people with disabilities on their own path to self-sufficiency — since 1985.</p>
+        <p class="mono" style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:.6rem">People · Opportunity · Stronger Tomorrows</p><p>Partnering with Veterans and people with disabilities on their own path to self-sufficiency, since 1985.</p>
         <a class="btn btn--paper" href="{DONATE}">Donate {ARR}</a>
         <div class="ftr__social">
           <a href="{FB}" aria-label="MAP on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.4 10 6.4v2.1H8v3.8h2V22h4v-9.7h2.8l.4-3.8z"/></svg></a>
@@ -419,15 +419,15 @@ home = f"""
     <div class="sec-head">
       <div class="kicker rv">Legend · Our impact</div>
       <h2 class="h-l rv">The route works.</h2>
-      <p class="lede rv" style="max-width:none">More than 1,000 people find their footing with MAP every year. These are the numbers we hold ourselves to.</p>
+      <p class="lede rv" style="max-width:none">About 800 people find their footing with MAP every year. These are the numbers we hold ourselves to.</p>
     </div>
     <div class="legend-grid">
       <div class="stat rv"><div class="stat__n" data-count="99.4" data-dec="1">99.4<small>%</small></div><p>of Representative Payee participants kept their housing.</p><div class="scalebar" data-pct="99.4"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
-      <div class="stat rv rv-d1"><div class="stat__n" data-count="96">96<small>%</small></div><p>of housing program participants stayed in permanent housing.</p><div class="scalebar" data-pct="96"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
+      <div class="stat rv rv-d1"><div class="stat__n" data-count="98">98<small>%</small></div><p>of housing program participants stayed in permanent housing.</p><div class="scalebar" data-pct="98"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv rv-d2"><div class="stat__n" data-count="100">100<small>%</small></div><p>of Veteran and housing participants kept or grew their income.</p><div class="scalebar" data-pct="100"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv"><div class="stat__n" data-count="63">63<small>%</small></div><p>of vocational clients held stable employment.</p></div>
       <div class="stat rv rv-d1"><div class="stat__n" data-count="36545">36,545</div><p>pounds of food distributed to the people we serve.</p></div>
-      <div class="stat rv rv-d2"><div class="stat__n" data-count="1000" data-plus>1,000<small>+</small></div><p>people helped every year across five counties.</p></div>
+      <div class="stat rv rv-d2"><div class="stat__n" data-count="800">800</div><p>people served every year across five counties.</p></div>
       <div class="stat rv rv-d3"><div class="stat__n" data-count="38">38</div><p>affordable homes MAP owns and operates at six sites.</p></div>
     </div>
   </div>
@@ -553,6 +553,20 @@ def program(key, crumb, h1, lede, photo, photo_alt, cap, intro, who_title, who, 
 """
 
 
+
+housing_extra = f"""<section class="sec">
+  <div class="wrap split">
+    <div><div class="kicker rv">Housing support</div><h2 class="h-l rv" style="margin:1rem 0 1.25rem">More than a key.</h2>
+      <p class="rv">Every MAP household gets support that keeps the home stable. Participants also learn about local resources and opportunities that help them stay that way.</p></div>
+    <div><div class="fin__grid" style="--c:var(--l-housing)">
+      <div class="fin__i rv"><span class="mono">PSH</span><h3>Permanent Supportive Housing</h3><p>Subsidized rent in a home you keep, with long-term support.</p></div>
+      <div class="fin__i rv"><span class="mono">CM</span><h3>Case Management</h3><p>A case manager who checks in regularly and knows your goals.</p></div>
+      <div class="fin__i rv"><span class="mono">Life skills</span><h3>Life Skills Coaching</h3><p>Help with housing retention, goal planning and becoming part of the community.</p></div>
+      <div class="fin__i rv"><span class="mono">SOAR</span><h3>SSI/SSDI Access</h3><p>SOAR-trained staff help eligible people apply for disability benefits.</p></div>
+    </div></div>
+  </div>
+</section>"""
+
 housing = program(
     "housing", "Programs / Housing",
     "Homelessness should be rare, brief and one-time.",
@@ -581,14 +595,174 @@ housing = program(
     <div><div class="lbl">Questions for MAP</div><a class="big" style="font-size:1.6rem" href="tel:+17349756880">734-975-6880</a></div>
   </div>
 </div>""",
+    extra=housing_extra,
     facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
-  <div class="fact rv"><b>96%</b><span>of housing participants stayed in permanent housing</span></div>
+  <div class="fact rv"><b>98%</b><span>of housing participants stayed in permanent housing</span></div>
   <div class="fact rv rv-d1"><b>38</b><span>affordable homes MAP owns and operates</span></div>
   <div class="fact rv rv-d2"><b>6</b><span>sites across Washtenaw County, with more in development</span></div>
 </div></div></section>""")
 page("housing.html", "Housing — Michigan Ability Partners",
      "Permanent supportive housing, subsidized rent and one-on-one support for people with disabilities experiencing homelessness in Washtenaw County.",
      "programs", housing)
+
+# ---- MAP Financial Services (from MAP's 2026 annual report) ----
+FIN = [("01", "Representative Payee", "MAP receives your benefits as your SSA-approved payee and makes sure the essentials are covered."),
+       ("02", "Bill Payment", "Rent, utilities and housing costs are paid accurately and on time, every month."),
+       ("03", "Budgeting", "A written budget built with you, adjusted as your income or bills change."),
+       ("04", "Financial Coaching", "One-on-one help securing your benefits, repairing credit and planning ahead.")]
+fin_html = "".join(f'<div class="fin__i rv"><span class="mono">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in FIN)
+payee_fin = f"""<section class="sec sec--tight" style="--c:var(--l-payee)">
+  <div class="wrap">
+    <div class="fin">
+      <div class="fin__head">
+        <div class="kicker rv">MAP Financial Services</div>
+        <h2 class="h-l rv" style="margin:1rem 0 1.25rem">At the heart of eviction prevention.</h2>
+        <p class="rv">Keeping someone housed takes more than a roof. It takes steady money management. MAP helps participants secure their benefits and manage income, rent, utilities and housing costs so every bill is paid accurately and on time.</p>
+      </div>
+      <div class="fin__grid">{fin_html}</div>
+    </div>
+  </div>
+</section>"""
+
+# ---- Representative Payee online intake (PREVIEW MOCKUP — nothing is sent) ----
+BILL_ROWS = [("Rent", "1"), ("Electric", "15"), ("Gas / heat", "20"), ("Phone", "10")]
+bill_rows_html = "".join(
+    f'<div class="bill" data-bill><input aria-label="Bill name" value="{n}" data-b-name><span class="bill__amt"><i>$</i><input aria-label="{n} amount per month" inputmode="decimal" placeholder="0" data-b-amt></span>'
+    f'<span class="bill__due"><i>Due day</i><input aria-label="{n} due day of month" inputmode="numeric" maxlength="2" value="{d}" data-b-due></span>'
+    f'<button type="button" class="bill__x" data-b-del aria-label="Remove {n}">×</button></div>' for n, d in BILL_ROWS)
+DOCS = [("id", "Photo ID", "State ID, driver's license or passport"),
+        ("award", "Benefit award letter", "From Social Security, SSI or the VA"),
+        ("lease", "Lease or rent agreement", "Shows your rent amount and landlord"),
+        ("bills", "Recent bills", "One of each recurring bill you listed"),
+        ("ssa11", "SSA payee paperwork", "Only if Social Security has already asked for a payee")]
+docs_html = "".join(
+    f'<div class="doc" data-doc="{k}" data-doc-name="{t}"><div><b>{t}</b><small>{s}</small></div>'
+    f'<div class="seg" role="radiogroup" aria-label="{t}"><label><input type="radio" name="doc-{k}" value="have"><span>Upload</span></label>'
+    f'<label><input type="radio" name="doc-{k}" value="bring"><span>I\'ll bring it</span></label>'
+    f'<label><input type="radio" name="doc-{k}" value="na"><span>Don\'t have</span></label></div></div>' for k, t, s in DOCS)
+
+payee_intake = f"""<section class="sec sec--alt" id="intake" style="--c:var(--l-payee)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">Online intake · Preview</div>
+      <h2 class="h-l rv">Apply from home in about ten minutes.</h2>
+      <p class="lede rv" style="max-width:52ch">Five short stops. Skip the trip to an office and the paper form, and come to your first meeting with a budget already started.</p>
+    </div>
+    <div class="pnote rv" role="note"><b class="mono">Preview for MAP</b><span>This is a working mockup. Nothing typed here leaves the browser. At launch, each finished intake goes straight to the payee team as a ready-to-use case file, so no one has to retype a paper form.</span></div>
+    <div class="intake" data-intake>
+      <form class="intake__form" novalidate onsubmit="return false">
+        <ol class="isteps" aria-label="Intake progress">
+          <li><button type="button" data-go="0" aria-current="step"><i>01</i><span>About you</span></button></li>
+          <li><button type="button" data-go="1"><i>02</i><span>Benefits</span></button></li>
+          <li><button type="button" data-go="2"><i>03</i><span>Bills</span></button></li>
+          <li><button type="button" data-go="3"><i>04</i><span>Documents</span></button></li>
+          <li><button type="button" data-go="4"><i>05</i><span>Review</span></button></li>
+        </ol>
+
+        <fieldset class="ipane is-on" data-pane="0">
+          <legend class="h-m">Who is this application for?</legend>
+          <div class="seg seg--lg" role="radiogroup" aria-label="Who is applying">
+            <label><input type="radio" name="who" value="self" checked><span>Myself</span></label>
+            <label><input type="radio" name="who" value="ref"><span>Someone I'm referring</span></label>
+          </div>
+          <div class="form" style="margin-top:1.5rem">
+            <div class="field full" data-ref hidden><label for="i-ref">Your name and agency</label><input id="i-ref" name="referrer" placeholder="Name, agency"><small>Caseworkers, doctors and SSA staff can refer someone.</small></div>
+            <div class="field"><label for="i-name">Applicant's full name</label><input id="i-name" name="name" autocomplete="name"></div>
+            <div class="field"><label for="i-phone">Best phone number</label><input id="i-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="i-county">County</label><select id="i-county" name="county"><option value="">Choose…</option><option>Washtenaw</option><option>Jackson</option><option>Livingston</option><option>Oakland</option><option>Wayne</option><option>Somewhere else</option></select></div>
+            <div class="field"><label for="i-contact">Best way to reach you</label><select id="i-contact" name="contact"><option>Phone call</option><option>Text message</option><option>Email</option><option>Through my caseworker</option></select></div>
+          </div>
+          <p class="muted ifine">We never ask for a Social Security number online. Your payee collects it in person.</p>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="1">
+          <legend class="h-m">What benefits do you receive?</legend>
+          <div class="ichk">
+            <label><input type="checkbox" name="ben" value="SSDI"><span><b>Social Security (SSDI)</b><small>Disability or retirement</small></span></label>
+            <label><input type="checkbox" name="ben" value="SSI"><span><b>SSI</b><small>Supplemental Security Income</small></span></label>
+            <label><input type="checkbox" name="ben" value="VA"><span><b>VA benefits</b><small>Compensation or pension</small></span></label>
+            <label><input type="checkbox" name="ben" value="Other"><span><b>Other income</b><small>Work, child support, other</small></span></label>
+          </div>
+          <div class="form" style="margin-top:1.5rem">
+            <div class="field"><label for="i-amt">Total each month</label><input id="i-amt" name="amount" inputmode="decimal" placeholder="$"><small>A close estimate is fine.</small></div>
+            <div class="field"><label for="i-payday">Usually arrives on</label><select id="i-payday" name="payday"><option>The 3rd</option><option>The 1st</option><option>2nd Wednesday</option><option>3rd Wednesday</option><option>4th Wednesday</option><option>Not sure</option></select></div>
+            <div class="field full"><span class="flbl">Has Social Security or the VA said you need a payee?</span>
+              <div class="seg" role="radiogroup" aria-label="Payee required">
+                <label><input type="radio" name="req" value="Yes, SSA or VA told them"><span>Yes, they told me</span></label>
+                <label><input type="radio" name="req" value="No, choosing a payee"><span>No, I'm choosing this</span></label>
+                <label><input type="radio" name="req" value="Not sure" checked><span>Not sure</span></label>
+              </div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="2">
+          <legend class="h-m">Which bills come every month?</legend>
+          <p class="muted" style="margin:.5rem 0 1.25rem">Add the amount and the day each bill is due. Leave a row blank or remove it if it doesn't apply.</p>
+          <div class="bills" data-bills>{bill_rows_html}</div>
+          <button type="button" class="tlink addbill" data-b-add>+ Add another bill</button>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="3">
+          <legend class="h-m">Documents for your first meeting.</legend>
+          <p class="muted" style="margin:.5rem 0 1.25rem">Upload a photo from your phone, or tell us you'll bring it. Missing something? Apply anyway, and we'll help you get it.</p>
+          <div class="docs">{docs_html}</div>
+        </fieldset>
+
+        <fieldset class="ipane" data-pane="4">
+          <legend class="h-m">Last stop: check and sign.</legend>
+          <div class="ireview" data-review></div>
+          <div class="ichk ichk--1" style="margin-top:1.5rem">
+            <label><input type="checkbox" name="ok1" data-sign-ok><span><b>The information above is true to the best of my knowledge.</b></span></label>
+            <label><input type="checkbox" name="ok2" data-sign-ok><span><b>MAP may contact me about this application.</b><small>MAP keeps your information private and uses it only to provide payee services.</small></span></label>
+          </div>
+          <div class="field" style="margin-top:1.25rem;max-width:420px"><label for="i-sign">Type your full name to sign</label><input id="i-sign" name="sign" autocomplete="name"></div>
+        </fieldset>
+
+        <div class="form__msg" data-msg role="status"></div>
+        <div class="inav">
+          <button type="button" class="btn btn--ghost" data-prev>Back</button>
+          <span class="mono inav__n" data-stepn>Stop 1 of 5</span>
+          <button type="button" class="btn btn--teal" data-next>Next {ARR}</button>
+        </div>
+      </form>
+
+      <aside class="casefile" aria-label="Case file preview">
+        <div class="casefile__band"><span>Case file · Payee team view</span><span data-cf-id>PY-27-····</span></div>
+        <div class="casefile__body">
+          <div class="cf__who"><b data-cf-name>New applicant</b><span data-cf-meta>County · phone</span></div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Monthly budget</span><span data-cf-income>$0 in</span></div>
+            <div class="cf__bar" data-cf-bar></div>
+            <ul class="cf__legend" data-cf-legend></ul>
+            <div class="cf__left"><span>Personal spending money</span><b data-cf-left>—</b></div>
+          </div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Payment calendar</span><span>Day of the month</span></div>
+            <div class="cf__cal" data-cf-cal></div>
+          </div>
+          <div class="cf__sec">
+            <div class="cf__lbl"><span>Documents</span><span data-cf-docn>0 of 5 ready</span></div>
+            <ul class="cf__docs" data-cf-docs></ul>
+          </div>
+          <ul class="cf__flags" data-cf-flags></ul>
+        </div>
+        <p class="casefile__foot">This is what MAP's team sees, built as the applicant types. No retyping and no math by hand.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="modal" data-intake-done hidden>
+  <div class="modal__box idone" role="dialog" aria-modal="true" aria-labelledby="id-title">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <div class="kicker" style="color:var(--l-payee)">Application received · Preview</div>
+    <h2 class="h-m" id="id-title" style="margin:.75rem 0 1rem">You're on the line.</h2>
+    <p>Your case number is <b class="mono" data-done-id></b>. A MAP payee will reach out to set up your first meeting.</p>
+    <ul class="checks" style="margin-top:1rem" data-done-list></ul>
+    <p class="muted" style="font-size:.9rem;margin-top:1.25rem">Preview only: nothing was sent. At launch, this case file goes to MAP's payee team automatically.</p>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem"><button class="btn" type="button" data-print>Print my summary</button><button class="btn btn--ghost" type="button" data-close>Done</button></div>
+  </div>
+</div>"""
 
 payee = program(
     "payee", "Programs / Representative Payee",
@@ -611,14 +785,15 @@ payee = program(
   <div class="board__main">
     <div class="kicker">Board here · Accepting applications now</div>
     <h2 class="h-m">Apply any time.</h2>
-    <p>Print the application, fill it out, and bring it to either office — or call and we'll walk you through it.</p>
-    <div class="board__acts"><a class="btn btn--paper" href="{OLD}/representativepayee">Get the application {EXT}</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="tel:+17349756880">Call Ann Arbor</a></div>
+    <p>Apply online in about ten minutes, or print the paper application and bring it to either office. You can also call, and we'll walk you through it.</p>
+    <div class="board__acts"><a class="btn btn--paper" href="#intake">Apply online {ARR}</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="{OLD}/representativepayee">Paper application {EXT}</a></div>
   </div>
   <div class="board__side">
     <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
     <div><div class="lbl">Jackson</div><a class="big" href="tel:+15178415780">517-841-5780</a></div>
   </div>
 </div>""",
+    extra=payee_fin + payee_intake,
     facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
   <div class="fact rv"><b>99.4%</b><span>of payee participants kept their housing</span></div>
   <div class="fact rv rv-d1"><b>1989</b><span>the year MAP launched this program</span></div>
@@ -751,11 +926,13 @@ HIST = [
     ("2002", "The ICAN Building System", "Homeless participants help build homes with a green prefabricated system, nominated for a HUD Best Practice Award.", False),
     ("2005", "REACH is founded", "With unemployment near 10%, MAP creates work crews, two social enterprises and REACH, its affordable-housing subsidiary.", False),
     ("2009", "Whispering Creek", "REACH's first rehab becomes the community's first LEED-certified affordable housing renovation.", False),
+    ("2012", "Camp Take Notice", "MAP helps house 20 former residents of Camp Take Notice, a homeless encampment in Washtenaw County.", False),
     ("2014", "Supportive Services for Veteran Families", "VA funding lets MAP house up to 94 Veterans a year.", True),
     ("2015", "HVRP and HireMIVet", "A Department of Labor grant enrolls 192 Veterans in employment services, and the HireMIVet job-matching event begins.", False),
+    ("2015", "Built for Zero", "MAP joins Built for Zero, the national push to end Veteran and chronic homelessness one community at a time.", False),
     ("2018", "Key for Vets", "KeyBank invests $300,000 in MAP's Veteran housing programs.", False),
     ("2024", "Mapleview renewed", "A major renovation of Mapleview follows Whispering Creek's in 2020.", False),
-    ("2025", "Forty years", "MAP marks 40 years of service, with property improvements continuing into 2026.", True),
+    ("2026", "Forty years", "MAP celebrates 40 years of service from December 2025 through March 2026, with property improvements continuing.", True),
 ]
 hist_html = "".join(
     f'<div class="yr{" yr--major" if m else ""}"><div class="yr__y">{y}</div><span class="yr__dot" aria-hidden="true"></span><div class="yr__txt"><h3>{t}</h3><p>{d}</p></div></div>'
@@ -765,10 +942,29 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
                "MAP was founded to help Veterans and people with disabilities live more independent lives. That's still the whole job.", "var(--violet)", chip=False) + f"""
 <section class="sec">
   <div class="wrap split">
-    <div><div class="kicker rv">Mission</div></div>
+    <div><div class="kicker rv">Mission</div>
+      <figure class="mroute rv" aria-label="Diagram: four MAP programs start in different places and run together to one destination, a stable home.">
+        <svg viewBox="0 0 400 440" aria-hidden="true">
+          <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="mr-l" style="--d:0.00s" d="M30 34 V110 L180.5 260.5 V330" stroke="var(--l-housing)" pathLength="1"/><path class="mr-l" style="--d:0.18s" d="M108 34 V170 L193.5 255.5 V330" stroke="var(--l-payee)" pathLength="1"/><path class="mr-l" style="--d:0.36s" d="M292 34 V170 L206.5 255.5 V330" stroke="var(--l-vets)" pathLength="1"/><path class="mr-l" style="--d:0.54s" d="M370 34 V110 L219.5 260.5 V330" stroke="var(--l-evict)" pathLength="1"/></g>
+          <g fill="var(--paper)" stroke="var(--ink)" stroke-width="3"><circle class="mr-s" style="--d:0.60s" cx="30" cy="80" r="5.5"/><circle class="mr-s" style="--d:0.75s" cx="108" cy="125" r="5.5"/><circle class="mr-s" style="--d:0.90s" cx="292" cy="125" r="5.5"/><circle class="mr-s" style="--d:1.05s" cx="370" cy="80" r="5.5"/></g>
+          <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="9.5" font-weight="600" letter-spacing=".8" fill="var(--ink-3)"><circle cx="30" cy="34" r="7" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="4"/><text x="30" y="16" text-anchor="middle">HOUSING</text><circle cx="108" cy="34" r="7" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="4"/><text x="108" y="16" text-anchor="middle">PAYEE</text><circle cx="292" cy="34" r="7" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="4"/><text x="292" y="16" text-anchor="middle">VETERANS</text><circle cx="370" cy="34" r="7" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="4"/><text x="370" y="16" text-anchor="middle">EVICTION</text></g>
+          <g class="mr-trains"><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="2.5"><animateMotion dur="7.0s" begin="-2.0s" repeatCount="indefinite" path="M30 34 V110 L180.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="2.5"><animateMotion dur="7.9s" begin="-2.7s" repeatCount="indefinite" path="M108 34 V170 L193.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="2.5"><animateMotion dur="8.8s" begin="-3.4s" repeatCount="indefinite" path="M292 34 V170 L206.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="2.5"><animateMotion dur="9.7s" begin="-4.1s" repeatCount="indefinite" path="M370 34 V110 L219.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g>
+          <rect class="mr-hub" x="166" y="322" width="68" height="22" rx="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+          <g class="mr-home"><g transform="translate(200 389) scale(1.45) translate(-200 -389)">
+            <path d="M174 404 V378 L196 360 L218 378 V404Z" fill="var(--teal-lt)"/>
+            <path d="M184 412 V384 L206 366 L228 384 V412Z" fill="var(--peri)" opacity=".9"/>
+            <path d="M178 418 V388 L200 370 L222 388 V418Z" fill="var(--violet)"/>
+            <rect x="194" y="400" width="12" height="18" fill="var(--paper)"/>
+          </g>
+            <path d="M200 344 V358" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 4"/>
+          </g>
+        </svg>
+        <figcaption><span>Four lines</span><span>One destination: home</span></figcaption>
+      </figure>
+    </div>
     <div>
       <p class="rv" style="font-size:clamp(1.6rem,3vw,2.5rem);font-weight:700;letter-spacing:-0.025em;line-height:1.15">Michigan Ability Partners partners with Veterans and people with disabilities in support of their self-directed transformation to self-sufficiency.</p>
-      <p class="rv measure" style="margin-top:2rem">Our vision is to equitably provide high-quality housing, vocational and representative payee programs and services that increase the self-sufficiency of the people we serve — and to be recognized across the region as a leading provider that works alongside other organizations to make every service better.</p>
+      <p class="rv measure" style="margin-top:2rem">Our vision: to be recognized as a leading provider of the housing and support services Veterans and people with disabilities need to live fulfilling lives. We work with other organizations to improve the quality and efficiency of our services and make sure they reflect what our community needs.</p>
     </div>
   </div>
 </section>
@@ -794,6 +990,29 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
   </div>
 </section>
 
+
+<section class="sec sec--alt">
+  <div class="wrap split">
+    <div><div class="kicker rv">Who we serve</div><h2 class="h-l rv" style="margin:1rem 0 1.25rem">800 people a year.</h2>
+      <p class="rv">MAP's 30 staff across two offices work with people facing some of life's hardest stretches, often more than one at a time.</p></div>
+    <div>
+      <div class="serve rv"><span>Disabilities</span><span>Mental illness</span><span>Addiction</span><span>Poverty</span><span>Housing instability</span><span>Veteran reintegration</span></div>
+      <div class="facts" style="margin-top:2rem"><div class="fact"><b>800</b><span>people served each year</span></div><div class="fact"><b>30</b><span>staff at two sites, most with degrees in human services</span></div><div class="fact"><b>40</b><span>years of service</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">MAP properties</div><h2 class="h-l">38 homes. Six sites.</h2><p class="lede" style="max-width:none">MAP owns and operates 38 units of affordable housing across Washtenaw County, and works with partner organizations on single and shared homes for Veterans and people with disabilities.</p></div>
+    <div class="props">
+      <div><b>Whispering Creek</b><span>REACH's first rehab, renovated again in 2020</span></div>
+      <div><b>Maple View</b><span>Major renovation completed in 2024</span></div>
+      <div><b>Willow Pond</b><span>Affordable housing in Washtenaw County</span></div>
+      <div><b>Single-family homes</b><span>Three houses across the county</span></div>
+    </div>
+  </div>
+</section>
 <section class="sec sec--alt" id="history">
   <div class="wrap">
     <div class="sec-head"><div class="kicker">History · 1985 → today</div><h2 class="h-l">The route so far.</h2><p class="lede" style="max-width:none">Four decades of firsts — many of them later copied across the country.</p></div>
@@ -801,12 +1020,19 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
   </div>
 </section>
 
+
+<section class="sec sec--alt" id="board">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Governance · 2027–28</div><h2 class="h-l">Board of Directors.</h2></div>
+    <div class="board27"><div><b>Merrill Poliner</b><span class="mono">President</span><small>Retired medical social worker</small></div><div><b>Latham Gravatt Jr.</b><span class="mono">Vice President &amp; Secretary</span><small>Michigan Medicine</small></div><div><b>Betsy Lindsley</b><span class="mono">Treasurer</span><small>Retired, Ann Arbor Housing Commission</small></div><div><b>Christy Perros</b><span class="mono">Past President</span><small>ATA</small></div><div><b>Chris Wallaker</b><span class="mono">Board Member</span><small>Attorney, Conlin, McKenney &amp; Philbrick</small></div><div><b>Randy Bath</b><span class="mono">Board Member</span><small>Community leader</small></div><div><b>Nancy Niemela</b><span class="mono">Board Member Emeritus</span><small>Retired assistant city attorney</small></div><div><b>Christina Niver</b><span class="mono">Board Member Emeritus</span><small>Community leader</small></div><div><b>Jan Little</b><span class="mono">CEO · Ex officio</span><small>Michigan Ability Partners</small></div></div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Library</div><h2 class="h-m">People, partners and reports.</h2></div>
     <div class="library">
       <a href="{OLD}/staff"><span class="mono">Directory</span><b>Staff</b></a>
-      <a href="{OLD}/boardofdirectors"><span class="mono">Governance</span><b>Board of Directors</b></a>
+      <a href="#board"><span class="mono">Governance</span><b>Board of Directors</b></a>
       <a href="{OLD}/communitypartners"><span class="mono">Thank you</span><b>Partners &amp; supporters</b></a>
       <a href="{OLD}/newsletters-1"><span class="mono">Archive</span><b>Newsletters</b></a>
       <a href="{OLD}/financials"><span class="mono">Form 990</span><b>Financials</b></a>
@@ -875,11 +1101,24 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
   </div>
 </section>
 
+<section class="sec" id="pantry">
+  <div class="wrap pantry">
+    <figure class="rv">{img('pantry', 900, 900, 'Shelves stocked with food in the MAP pantry')}<figcaption>Fig. MAP's food pantry</figcaption></figure>
+    <div class="pantry__txt">
+      <div class="kicker rv">Food pantry</div>
+      <div class="pantry__n rv" style="margin:1rem 0 .75rem">36,545<small>lbs</small></div>
+      <h2 class="h-m rv" style="margin-bottom:1rem">of food went to MAP participants in one year.</h2>
+      <p class="rv">A full pantry means one less choice between rent and groceries. Volunteers sort, stock and hand out food, and donations of shelf-stable food keep the shelves full all year.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="#volunteer">Volunteer in the pantry</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--alt" id="volunteer">
   <div class="wrap">
     <div class="mosaic rv" style="margin-bottom:clamp(48px,6vw,88px)">
       <figure>{img('crew', 1100, 900, 'A volunteer crew posing together outside a MAP home')}<figcaption>Volunteer day</figcaption></figure>
-      <figure>{img('pantry', 800, 520, 'Shelves stocked with food in the MAP pantry')}<figcaption>Food pantry</figcaption></figure>
+      <figure>{img('truck', 800, 520, 'MAP staff with a moving crew beside their truck')}<figcaption>Move-in day</figcaption></figure>
       <figure>{img('supplies', 800, 520, 'Tables of donated household supplies ready to be sorted')}<figcaption>Supplies drive</figcaption></figure>
     </div>
     <div class="split">
@@ -1055,7 +1294,7 @@ events = ptitle("Events &amp; tickets", "2027 season", "Every event moves someon
       <div class="count" data-countdown="2027-04-08T17:00:00-04:00" aria-label="Countdown to the event">
         <div><b data-cd="d">--</b><span>days</span></div><div><b data-cd="h">--</b><span>hours</span></div><div><b data-cd="m">--</b><span>min</span></div>
       </div>
-      <p class="muted-ink">Bring a team, a date or your whole office. Every dollar funds housing, payee and Veteran programs across five counties.</p>
+      <p class="muted-ink">Bring a team, a date or your whole office. Every dollar funds housing, payee and Veteran programs across five counties. Prefer to buy by phone? Call 734-975-6880, ext. 222, and ask for Mara or Jan.</p>
     </div>
     <form class="tix" data-tickets novalidate>
       <div class="tix__top"><span class="mono">Buy tickets</span><span class="mono">Secure checkout · Qgiv</span></div>
@@ -1133,9 +1372,10 @@ def sponsor_cards():
         btn = (f'<button class="btn btn--ghost" type="button" data-talk="{sid}">Talk with us</button>' if big
                else f'<button class="btn" type="button" data-add="{sid}">Add {ARR}</button>')
         li = "".join(f"<li>{p}</li>" for p in perks)
+        flyer = '<span class="pk__flyer">In the Community Impact flyer</span>' if cat == "events" and price >= 2000 else ""
         out.append(f"""<article class="pk" data-cat="{cat}" data-id="{sid}" data-name="{name}" data-price="{price}" style="--c:{c}">
   <span class="pk__cat mono"><i></i>{dict(CATS)[cat]}</span>
-  <h3>{name}</h3>
+  {flyer}<h3>{name}</h3>
   <div class="pk__price">${price:,}</div>
   <ul>{li}</ul>
   {slots}
@@ -1180,6 +1420,23 @@ sponsor = ptitle("Sponsor MAP", "2027 sponsorships", "Put your name on the route
   </div>
 </section>
 
+
+<section class="sec sec--ink">
+  <div class="wrap hcase">
+    <div class="hcase__h"><div class="kicker" style="color:rgba(245,241,232,.6)">Why companies sponsor MAP</div>
+      <h2 class="h-l" style="margin-top:1rem">Housing stability is <em>healthcare stability.</em></h2></div>
+    <div class="hcase__b">
+      <p class="lede" style="color:var(--paper)">A sponsorship pays for safe moves into permanent housing. It closes the gap between leaving the hospital and having a stable place to live.</p>
+      <p>That means fewer preventable readmissions, less strain on local healthcare, and a culture of care across Washtenaw County. For employers, it supports employee wellness and reduced absenteeism.</p>
+      <ul class="hcase__list">
+        <li>Safe homes<span>Stable people</span></li>
+        <li>Healthy people<span>Stronger communities</span></li>
+        <li>Event sponsors at $2,000 or more are recognized in MAP's Community Impact flyer<span>2027</span></li>
+      </ul>
+      <p style="margin-top:1.5rem">Questions or event tickets? Call <a class="tlink" style="color:var(--paper)" href="tel:+17349756880,222">734-975-6880, ext. 222</a> and ask for Mara or Jan.</p>
+    </div>
+  </div>
+</section>
 <section class="sec sec--ink sec--tight" id="talk">
   <div class="wrap split">
     <div><div class="kicker">Gifts of $10,000 and more</div><h2 class="h-l" style="margin:1rem 0 1.25rem">Let's talk first.</h2>
@@ -1204,7 +1461,7 @@ page("sponsor.html", f"Sponsor — {LEGAL}",
 # MEDIA & SUCCESS STORIES
 # =====================================================================
 STORIES = [
-    ("housing", "key", "Keys in hand", "96%", "of housing participants stayed in permanent housing."),
+    ("housing", "key", "Keys in hand", "98%", "of housing participants stayed in permanent housing."),
     ("payee", "budget", "Bills paid first", "99.4%", "of Representative Payee participants kept their housing."),
     ("vets", "vets", "Back to work", "100%", "of Veteran participants kept or grew their income."),
     ("evict", "apt", "Still home", "$3,000", "can stop an eviction for a Washtenaw County family."),

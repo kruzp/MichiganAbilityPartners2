@@ -41,12 +41,26 @@ You can also edit the generated `.html` files directly. A later build overwrites
 - Styles: `css/map.css`
 - Behavior: `js/map.js` (text size, menu, line drawing, trip planner, office hours, forms)
 
+## Nov 27, 2026 update (from Mara's annual report + partner flyer)
+
+- **Representative Payee online intake (mockup).** A five-stop intake on `representative-payee.html#intake`: about you, benefits, bills, documents, review and sign. As the applicant types, a live **case file** builds the payee team's view: monthly budget, spending money left, payment calendar, document status and flags (rent burden, benefits arriving after rent is due, payee required, outside the service area). Nothing is sent yet. At launch it posts to the payee team's queue.
+- **MAP Financial Services** block on the payee page: Representative Payee, Bill Payment, Budgeting and Financial Coaching.
+- **Annual report numbers:** housing retention 98% (was 96%), 800 people served each year (was 1,000+), 30 staff at two sites.
+- **About:** the report's vision, a Who We Serve section, MAP properties (38 units at six sites), the 2027–28 Board of Directors, and new history stops (Camp Take Notice 2012, Built for Zero 2015, the 40th anniversary moved to 2026).
+- **Housing:** a Housing Support section (PSH, case management, life skills, SOAR).
+- **Get Involved:** a food pantry feature (36,545 lbs of food distributed).
+- **Sponsor:** "Housing stability is healthcare stability" partner case, a Community Impact flyer badge on $2,000+ event packages, and ticket line ext. 222 (Mara or Jan).
+- Footer tagline from the new business card: People · Opportunity · Stronger Tomorrows.
+
 ## Fill in from MAP's emails (Nov 2026 preview)
 
 These are set at the top of `tools/build.py`. Change them there, then rebuild.
 
 - [ ] `ROXANN_VIDEO`: the embed URL for Roxann's winter message. Until it's set, the player shows a placeholder.
 - [ ] `BONFIRE`: MAP's Bonfire store or campaign URL. The three tee designs on Get Involved are concept art, so swap in the real campaigns.
+- [ ] The new business card / logo: once it's approved, swap `LOGO` and recheck colors.
+- [ ] Confirm the board member's firm spelling (the report says "Philbreck"; the site uses "Philbrick").
+- [ ] Payee intake: choose where submissions go (secure form service or case system) before turning it on.
 - [ ] `BOWLING_VENUE`: the venue from the event calendar PDF.
 - [ ] `SPONSORS`: the packages are **stand-ins** until the 2027 sponsor booklet is loaded. The only names and prices taken from MAP are $250 Helping Hand and $100,000 Willow Pond. Names, prices, slot counts and perks all need checking against the booklet.
 - [ ] `EVENTS`: dates for Match My Mocha mornings 2 and 3, and for both Community Impact Days.
