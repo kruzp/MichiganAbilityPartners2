@@ -16,6 +16,12 @@ LI = "https://www.linkedin.com/company/michigan-ability-partners-org/"
 VET_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdZfl0LH-_Tljt6bAVBvBFEwmQUhuw_79Rj9YCwtWRE-f9SfQ/viewform?usp=sf_link"
 INKIND_PDF = "https://www.mapagency.org/_files/ugd/412849_132bef592c944ed2a35976db90d595f2.pdf"
 
+# The Housing program page was cut (Nov 2026) and Food Pantry took its place as Line 01.
+# Set SHOW_HOUSING = True and restore its LINES entry to bring the Housing page back.
+SHOW_HOUSING = False
+HOUSING_LINE = dict(n="01", name="Housing", page="housing.html", c="var(--l-housing)",
+                    short="Permanent supportive housing, rent help and one-on-one support to stay housed.")
+
 # ---- Revenue features (fill these in from MAP's emails before launch) ----
 LEGAL = "Michigan Ability Partners"          # full legal name on every giving / ticket / sponsor page
 TAX_ID = "38-2595768"
@@ -99,8 +105,8 @@ NAV = [
 ]
 
 LINES = {
-    "housing": dict(n="01", name="Housing", page="housing.html", c="var(--l-housing)",
-                    short="Permanent supportive housing, rent help and one-on-one support to stay housed."),
+    "pantry": dict(n="01", name="Food Pantry", page="food-pantry.html", c="var(--l-housing)",
+                   short="Groceries and essentials for MAP participants, so rent and food don't compete."),
     "payee": dict(n="02", name="Representative Payee", page="representative-payee.html", c="var(--l-payee)",
                   short="An SSA-approved payee who pays the essentials first and helps you budget."),
     "vets": dict(n="03", name="Veteran Services", page="veteran-services.html", c="var(--l-vets)",
@@ -361,7 +367,7 @@ home = f"""
     <div class="lines" data-lines>
       <div class="lines__junction" aria-hidden="true"><svg></svg><span class="lines__origin">You are here</span></div>
       <div class="lines__rows">
-        {line_card('housing', ['HAWC referral', 'Find a home', 'Move-in help', 'Ongoing support', 'Stay housed'])}
+        {line_card('pantry', ['Ask your MAP team', 'Pantry visit', 'Groceries home', 'Come back as needed', 'Food on the table'])}
         {line_card('payee', ['Apply', 'First meeting', 'Budget together', 'Bills paid first', 'Stability'])}
         {line_card('vets', ['Referral', 'Job readiness', 'Training', 'Placement', 'Steady work'])}
         {line_card('evict', ['Court summons', 'Inquiry form', 'Team review', 'Up to $3,000', 'Stay home'])}
@@ -394,7 +400,7 @@ home = f"""
           <legend><span class="n">02</span>Which sounds most like you right now?</legend>
           <div class="opts">
             <label class="opt"><input type="radio" name="need" value="evict"><span><span><b>I got a court summons for eviction</b><small>Because of rent I haven't been able to pay.</small></span></span></label>
-            <label class="opt"><input type="radio" name="need" value="housing"><span><span><b>I'm homeless or about to lose my home</b><small>And I live with a disability.</small></span></span></label>
+            <label class="opt"><input type="radio" name="need" value="pantry"><span><span><b>I'm having a hard time affording food</b><small>Groceries or meals are hard to cover right now.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="vets"><span><span><b>I'm a Veteran and I want to get back to work</b><small>Housing is unstable or I'm at risk of losing it.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="payee"><span><span><b>I need help managing my benefits</b><small>Social Security, SSI or VA money — bills, budgeting, rent.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="unsure"><span><span><b>I'm not sure — I just need to talk to someone</b><small>That's a good place to start, too.</small></span></span></label>
@@ -423,7 +429,6 @@ home = f"""
     </div>
     <div class="legend-grid">
       <div class="stat rv"><div class="stat__n" data-count="99.4" data-dec="1">99.4<small>%</small></div><p>of Representative Payee participants kept their housing.</p><div class="scalebar" data-pct="99.4"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
-      <div class="stat rv rv-d1"><div class="stat__n" data-count="98">98<small>%</small></div><p>of housing program participants stayed in permanent housing.</p><div class="scalebar" data-pct="98"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv rv-d2"><div class="stat__n" data-count="100">100<small>%</small></div><p>of Veteran and housing participants kept or grew their income.</p><div class="scalebar" data-pct="100"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv"><div class="stat__n" data-count="63">63<small>%</small></div><p>of vocational clients held stable employment.</p></div>
       <div class="stat rv rv-d1"><div class="stat__n" data-count="36545">36,545</div><p>pounds of food distributed to the people we serve.</p></div>
@@ -500,7 +505,7 @@ home = f"""
       <figure>{img('truck', 800, 520, 'MAP staff with a Two Men and a Truck crew beside their moving truck')}<figcaption>Community partners</figcaption></figure>
     </div>
     <div class="acts3">
-      <a class="act" href="{DONATE}"><span class="mono">Give</span><h3>Make a gift</h3><p>Tax-deductible support for housing, payee and Veteran programs.</p><u>Donate securely</u></a>
+      <a class="act" href="{DONATE}"><span class="mono">Give</span><h3>Make a gift</h3><p>Tax-deductible support for the food pantry, payee, Veteran and eviction programs.</p><u>Donate securely</u></a>
       <a class="act" href="get-involved.html#volunteer"><span class="mono">Volunteer</span><h3>Join a crew</h3><p>Office, food bank, landscaping, workshops, committees and events.</p><u>See roles</u></a>
       <a class="act" href="get-involved.html#give"><span class="mono">Organize</span><h3>Host a drive</h3><p>Rally your company or congregation around a supplies drive or day of service.</p><u>Ways to give</u></a>
     </div>
@@ -508,7 +513,7 @@ home = f"""
 </section>
 """
 page("index.html", "Michigan Ability Partners — Navigation for Real Life",
-     "MAP partners with Veterans and people with disabilities in southeast Michigan on housing, representative payee, employment and eviction prevention.",
+     "MAP partners with Veterans and people with disabilities in southeast Michigan with a food pantry, representative payee, employment and eviction prevention.",
      "home", home)
 
 
@@ -516,7 +521,7 @@ page("index.html", "Michigan Ability Partners — Navigation for Real Life",
 # PROGRAM PAGES
 # =====================================================================
 def program(key, crumb, h1, lede, photo, photo_alt, cap, intro, who_title, who, stops_title, stops, board, faq="", facts="", extra=""):
-    L = LINES[key]
+    L = LINES.get(key) or HOUSING_LINE
     who_li = "".join(f"<li>{w}</li>" for w in who)
     st = "".join(f"<li><div><h3>{a}</h3><p>{b}</p></div></li>" for a, b in stops)
     return ptitle(crumb, f"Line {L['n']} · {L['name']}", h1, lede, L['c']) + f"""
@@ -601,9 +606,47 @@ housing = program(
   <div class="fact rv rv-d1"><b>38</b><span>affordable homes MAP owns and operates</span></div>
   <div class="fact rv rv-d2"><b>6</b><span>sites across Washtenaw County, with more in development</span></div>
 </div></div></section>""")
-page("housing.html", "Housing — Michigan Ability Partners",
+if SHOW_HOUSING: page("housing.html", "Housing — Michigan Ability Partners",
      "Permanent supportive housing, subsidized rent and one-on-one support for people with disabilities experiencing homelessness in Washtenaw County.",
      "programs", housing)
+
+
+pantry = program(
+    "pantry", "Programs / Food Pantry",
+    "No one should have to choose between rent and groceries.",
+    "MAP's food pantry puts groceries and everyday essentials in the hands of the people we serve, so more of every check can go to keeping a home.",
+    img("pantry", 900, 1125, "Shelves stocked with food in the MAP pantry"),
+    "", "Fig. MAP's food pantry, stocked by volunteers and donors.",
+    """<p>A tight budget usually breaks at the grocery store first. MAP's pantry closes that gap for participants in our programs, alongside the payee, Veteran and eviction support that keeps them stable.</p>
+<p>Volunteers sort, stock and hand out food, and local donors and drives keep the shelves full all year.</p>""",
+    "The pantry is for",
+    ["People working with a MAP program", "Veterans and people with disabilities MAP serves", "Households stretching a fixed income from month to month"],
+    "How the pantry works.",
+    [("Ask your MAP team", "Tell your case manager, payee or any MAP staff member that food is tight. You can also call either office."),
+     ("Plan a pantry visit", "Staff set up a time for you to pick up food."),
+     ("Take groceries home", "Shelf-stable food and everyday essentials, donated by neighbors and partners."),
+     ("Come back as needed", "Food is never a one-time problem. Your MAP team will help you plan the next visit."),
+     ("Food on the table", "With groceries covered, more of your income goes to rent and bills.")],
+    f"""<div class="board" style="--c:var(--l-housing)">
+  <div class="board__main">
+    <div class="kicker">Board here</div>
+    <h2 class="h-m">Need food this week?</h2>
+    <p>Call the office nearest you, or tell your MAP case manager or payee. Want to help stock the shelves? Donations and volunteers keep the pantry open.</p>
+    <div class="board__acts"><a class="btn btn--paper" href="tel:+17349756880">Call Ann Arbor</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="get-involved.html#pantry">Donate food</a></div>
+  </div>
+  <div class="board__side">
+    <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
+    <div><div class="lbl">Jackson</div><a class="big" href="tel:+15178415780">517-841-5780</a></div>
+  </div>
+</div>""",
+    facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
+  <div class="fact rv"><b>36,545</b><span>pounds of food went to MAP participants in one year</span></div>
+  <div class="fact rv rv-d1"><b>2</b><span>offices where participants can ask for help</span></div>
+  <div class="fact rv rv-d2"><b>100%</b><span>stocked by volunteers, donors and drives</span></div>
+</div></div></section>""")
+page("food-pantry.html", "Food Pantry — Michigan Ability Partners",
+     "MAP's food pantry provides groceries and essentials to Veterans and people with disabilities in MAP's programs. 36,545 pounds of food distributed in one year.",
+     "programs", pantry)
 
 # ---- MAP Financial Services (from MAP's 2026 annual report) ----
 FIN = [("01", "Representative Payee", "MAP receives your benefits as your SSA-approved payee and makes sure the essentials are covered."),
@@ -947,7 +990,7 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
         <svg viewBox="0 0 400 440" aria-hidden="true">
           <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="mr-l" style="--d:0.00s" d="M30 34 V110 L180.5 260.5 V330" stroke="var(--l-housing)" pathLength="1"/><path class="mr-l" style="--d:0.18s" d="M108 34 V170 L193.5 255.5 V330" stroke="var(--l-payee)" pathLength="1"/><path class="mr-l" style="--d:0.36s" d="M292 34 V170 L206.5 255.5 V330" stroke="var(--l-vets)" pathLength="1"/><path class="mr-l" style="--d:0.54s" d="M370 34 V110 L219.5 260.5 V330" stroke="var(--l-evict)" pathLength="1"/></g>
           <g fill="var(--paper)" stroke="var(--ink)" stroke-width="3"><circle class="mr-s" style="--d:0.60s" cx="30" cy="80" r="5.5"/><circle class="mr-s" style="--d:0.75s" cx="108" cy="125" r="5.5"/><circle class="mr-s" style="--d:0.90s" cx="292" cy="125" r="5.5"/><circle class="mr-s" style="--d:1.05s" cx="370" cy="80" r="5.5"/></g>
-          <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="9.5" font-weight="600" letter-spacing=".8" fill="var(--ink-3)"><circle cx="30" cy="34" r="7" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="4"/><text x="30" y="16" text-anchor="middle">HOUSING</text><circle cx="108" cy="34" r="7" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="4"/><text x="108" y="16" text-anchor="middle">PAYEE</text><circle cx="292" cy="34" r="7" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="4"/><text x="292" y="16" text-anchor="middle">VETERANS</text><circle cx="370" cy="34" r="7" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="4"/><text x="370" y="16" text-anchor="middle">EVICTION</text></g>
+          <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="9.5" font-weight="600" letter-spacing=".8" fill="var(--ink-3)"><circle cx="30" cy="34" r="7" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="4"/><text x="30" y="16" text-anchor="middle">PANTRY</text><circle cx="108" cy="34" r="7" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="4"/><text x="108" y="16" text-anchor="middle">PAYEE</text><circle cx="292" cy="34" r="7" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="4"/><text x="292" y="16" text-anchor="middle">VETERANS</text><circle cx="370" cy="34" r="7" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="4"/><text x="370" y="16" text-anchor="middle">EVICTION</text></g>
           <g class="mr-trains"><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="2.5"><animateMotion dur="7.0s" begin="-2.0s" repeatCount="indefinite" path="M30 34 V110 L180.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="2.5"><animateMotion dur="7.9s" begin="-2.7s" repeatCount="indefinite" path="M108 34 V170 L193.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="2.5"><animateMotion dur="8.8s" begin="-3.4s" repeatCount="indefinite" path="M292 34 V170 L206.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="2.5"><animateMotion dur="9.7s" begin="-4.1s" repeatCount="indefinite" path="M370 34 V110 L219.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g>
           <rect class="mr-hub" x="166" y="322" width="68" height="22" rx="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
           <g class="mr-home"><g transform="translate(200 389) scale(1.45) translate(-200 -389)">
@@ -1109,7 +1152,7 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
       <div class="pantry__n rv" style="margin:1rem 0 .75rem">36,545<small>lbs</small></div>
       <h2 class="h-m rv" style="margin-bottom:1rem">of food went to MAP participants in one year.</h2>
       <p class="rv">A full pantry means one less choice between rent and groceries. Volunteers sort, stock and hand out food, and donations of shelf-stable food keep the shelves full all year.</p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="#volunteer">Volunteer in the pantry</a></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="food-pantry.html">How the pantry works</a></div>
     </div>
   </div>
 </section>
@@ -1351,11 +1394,11 @@ SPONSORS = [
     ("events", "corn-board", "Toss for the Cause — Board", 250, 20, 14, "var(--l-evict)", ["Your logo on one set of boards"]),
     ("events", "pickle", "PickleFest 2028 — Court", 750, 6, 6, "var(--teal-lt)", ["Your name on one court", "Early sponsor recognition"]),
     ("programs", "helping-hand", "Helping Hand", 250, 0, 0, "var(--l-housing)", ["Supports any MAP program", "Listed on our sponsor wall"]),
-    ("programs", "move-in", "Move-In Kit", 500, 0, 0, "var(--l-housing)", ["Furnishes a new home on move-in day"]),
+    ("programs", "stock", "Stock the Pantry", 500, 0, 0, "var(--l-housing)", ["Helps keep the food pantry shelves full", "Listed on our sponsor wall"]),
     ("programs", "vet-ready", "Veteran Job-Ready", 1000, 0, 0, "var(--l-vets)", ["Training and work gear for one Veteran"]),
     ("programs", "payee", "Payee Partner", 2500, 0, 0, "var(--l-payee)", ["A year of payee support for participants"]),
     ("programs", "evict", "Keep a Family Home", 3000, 10, 7, "var(--l-evict)", ["Covers one full Eviction Prevention award"]),
-    ("programs", "housing-champion", "Housing Champion", 10000, 4, 3, "var(--l-housing)", ["Annual housing program sponsor", "Recognition in MAP's annual report"]),
+    ("programs", "pantry-champion", "Food Pantry Champion", 10000, 4, 3, "var(--l-housing)", ["Annual food pantry sponsor", "Recognition in MAP's annual report"]),
     ("buildings", "garden", "Gardens & Grounds", 5000, 6, 4, "var(--l-housing)", ["Landscaping for one MAP property for a year"]),
     ("buildings", "home", "Sponsor a Home", 25000, 6, 5, "var(--l-housing)", ["Your name at one MAP home", "A plaque at the entry"]),
     ("buildings", "willow-pond", "Willow Pond", 100000, 1, 1, "var(--teal)", ["Naming recognition for Willow Pond", "Personal partnership with MAP's leadership"]),
@@ -1461,7 +1504,7 @@ page("sponsor.html", f"Sponsor — {LEGAL}",
 # MEDIA & SUCCESS STORIES
 # =====================================================================
 STORIES = [
-    ("housing", "key", "Keys in hand", "98%", "of housing participants stayed in permanent housing."),
+    ("pantry", "pantry", "A full table", "36,545 lbs", "of food went to MAP participants in one year."),
     ("payee", "budget", "Bills paid first", "99.4%", "of Representative Payee participants kept their housing."),
     ("vets", "vets", "Back to work", "100%", "of Veteran participants kept or grew their income."),
     ("evict", "apt", "Still home", "$3,000", "can stop an eviction for a Washtenaw County family."),

@@ -1067,3 +1067,4 @@ html[data-text="xl"] .ptitle h1 { font-size: clamp(2.3rem, 5.6vw, 5.1rem); }
 .ipane legend { font-weight: 800; letter-spacing: -0.03em; }
 .inav__n { white-space: nowrap; }
 @media (max-width: 560px) { .casefile__band { font-size: .64rem; letter-spacing: .05em; } .casefile__band span { white-space: nowrap; } .inav .btn { padding: 0 1.1em; } }
+.line--pantry { --c: var(--l-housing); }

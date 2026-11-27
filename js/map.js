@@ -119,13 +119,13 @@
       cta: ["Start the inquiry", "eviction-prevention.html#inquiry"],
       warn: "Balances over $3,000 can't be approved. Help depends on eligibility and available funds — apply as soon as you get your summons."
     },
-    housing: {
-      line: "housing", c: "var(--l-housing)", code: "Line 01 · Housing", title: "Permanent Supportive Housing",
-      lede: "Subsidized rent, a case manager in your corner, and help building the routines that keep a home.",
-      stops: [["Call HAWC", "Stop 1"], ["Referral to MAP", "Stop 2"], ["Move-in support", "Stop 3"], ["Stay housed", "Destination"]],
-      bring: ["Documentation of your disability", "Anything showing your current housing situation and income"],
-      first: "Call HAWC (Housing Access for Washtenaw County) at (734) 961-1999. MAP takes housing referrals through HAWC.",
-      cta: ["Call HAWC · (734) 961-1999", "tel:+17349611999"]
+    pantry: {
+      line: "pantry", c: "var(--l-housing)", code: "Line 01 · Food Pantry", title: "MAP Food Pantry",
+      lede: "Groceries and everyday essentials for people in MAP's programs, so rent and food don't compete.",
+      stops: [["Ask your MAP team", "Stop 1"], ["Plan a pantry visit", "Stop 2"], ["Groceries home", "Stop 3"], ["Food on the table", "Destination"]],
+      bring: ["Nothing special. Just let us know you need food", "If you're new to MAP, any benefit letters or bills help us find other support too"],
+      first: "Call the office nearest you, or tell your MAP case manager or payee that food is tight.",
+      cta: ["About the pantry", "food-pantry.html"]
     },
     vets: {
       line: "vets", c: "var(--l-vets)", code: "Line 03 · Veteran Services", title: "Homeless Veterans' Reintegration",
@@ -173,9 +173,6 @@
         first: "Call the " + off.name + ", or dial 2-1-1 for emergency rental help near you.",
         cta: null
       };
-    }
-    if (need === "housing" && county && county !== "Washtenaw") {
-      notes.push("MAP's permanent supportive housing is in Washtenaw County, and referrals come through HAWC. Living elsewhere? Call the " + off.name + " and we'll help with next steps.");
     }
     if (county === "other") notes.push("MAP serves Jackson, Livingston, Oakland, Wayne and Washtenaw counties. Call us — we'll point you to the right help either way.");
     if (need === "unsure") R.cta = null;
