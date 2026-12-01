@@ -110,22 +110,21 @@
     jx: { name: "Jackson office", phone: "517-841-5780", tel: "+15178415780" }
   };
   var ROUTES = {
-    evict: {
-      line: "evict", c: "var(--l-evict)", code: "Line 04 · Eviction Prevention", title: "Eviction Prevention",
-      lede: "Emergency rent help — up to $3,000 — so you can stay in your home.",
-      stops: [["Have your summons", "Stop 1"], ["Fill out the inquiry", "Stop 2"], ["Team review", "Stop 3"], ["Stay in your home", "Destination"]],
-      bring: ["Your court summons for eviction (nonpayment of rent)", "The total amount you owe"],
-      first: "Fill out the short inquiry form. A team member will contact you about next steps.",
-      cta: ["Start the inquiry", "eviction-prevention.html#inquiry"],
-      warn: "Balances over $3,000 can't be approved. Help depends on eligibility and available funds — apply as soon as you get your summons."
-    },
     pantry: {
-      line: "pantry", c: "var(--l-housing)", code: "Line 01 · Food Pantry", title: "MAP Food Pantry",
-      lede: "Groceries and everyday essentials for people in MAP's programs, so rent and food don't compete.",
-      stops: [["Ask your MAP team", "Stop 1"], ["Plan a pantry visit", "Stop 2"], ["Groceries home", "Stop 3"], ["Food on the table", "Destination"]],
-      bring: ["Nothing special. Just let us know you need food", "If you're new to MAP, any benefit letters or bills help us find other support too"],
-      first: "Call the office nearest you, or tell your MAP case manager or payee that food is tight.",
+      line: "pantry", c: "var(--l-evict)", code: "Line 04 · Food Pantry", title: "MAP Food Pantry",
+      lede: "Healthy fresh and frozen food, open to the public Monday, Wednesday and Friday, in partnership with Food Gatherers.",
+      stops: [["Come on a pantry day", "Stop 1"], ["Check in", "Stop 2"], ["Choose your food", "Stop 3"], ["Food on the table", "Destination"]],
+      bring: ["Nothing required. No referral needed", "Bags for carrying food home help"],
+      first: "Call the Ann Arbor office for pantry hours, then come by on a Monday, Wednesday or Friday.",
       cta: ["About the pantry", "food-pantry.html"]
+    },
+    housing: {
+      line: "housing", c: "var(--l-housing)", code: "Line 01 · Housing", title: "Permanent Supportive Housing",
+      lede: "Subsidized rent, a case manager in your corner, and help building the routines that keep a home.",
+      stops: [["Call HAWC", "Stop 1"], ["Referral to MAP", "Stop 2"], ["Move-in support", "Stop 3"], ["Stay housed", "Destination"]],
+      bring: ["Documentation of your disability", "Anything showing your current housing situation and income"],
+      first: "Call HAWC (Housing Access for Washtenaw County) at (734) 961-1999. MAP takes housing referrals through HAWC.",
+      cta: ["Call HAWC · (734) 961-1999", "tel:+17349611999"]
     },
     vets: {
       line: "vets", c: "var(--l-vets)", code: "Line 03 · Veteran Services", title: "Homeless Veterans' Reintegration",
@@ -161,18 +160,11 @@
     $("[data-tk-county]", ticket).textContent = county ? (county === "other" ? "Outside our area" : county + " County") : "—";
     if (!need) return;
     var R = JSON.parse(JSON.stringify(ROUTES[need]));
-    var off = county === "Jackson" ? OFFICES.jx : OFFICES.aa;
+    var off = (county === "Jackson" && need !== "pantry") ? OFFICES.jx : OFFICES.aa;
     var notes = [];
 
-    if (need === "evict" && county && county !== "Washtenaw") {
-      R = {
-        line: "talk", c: "var(--ink-2)", code: "Line 04 · Not available here", title: "Let's find another route",
-        lede: "Eviction Prevention funds are only for Washtenaw County renters. You still have options, and we'll help you find them.",
-        stops: [["Call MAP", "Stop 1"], ["Get connected to local help", "Stop 2"], ["Stay in your home", "Destination"]],
-        bring: ["Your court summons and the amount you owe"],
-        first: "Call the " + off.name + ", or dial 2-1-1 for emergency rental help near you.",
-        cta: null
-      };
+    if (need === "housing" && county && county !== "Washtenaw") {
+      notes.push("MAP's permanent supportive housing is in Washtenaw County, and referrals come through HAWC. Living elsewhere? Call the " + off.name + " and we'll help with next steps.");
     }
     if (county === "other") notes.push("MAP serves Jackson, Livingston, Oakland, Wayne and Washtenaw counties. Call us — we'll point you to the right help either way.");
     if (need === "unsure") R.cta = null;

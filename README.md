@@ -41,6 +41,17 @@ You can also edit the generated `.html` files directly. A later build overwrites
 - Styles: `css/map.css`
 - Behavior: `js/map.js` (text size, menu, line drawing, trip planner, office hours, forms)
 
+## Dec 1, 2026 update (MAP's 2027 sponsorship booklet + leave-behind)
+
+- **Programs:** Eviction Prevention was removed (grant ended). Food Pantry is now Line 04, open to the public Mon/Wed/Fri with Food Gatherers, using 2025 numbers (24,225 lbs, 19,736 meals, 79 people a month). Housing stays as Line 01.
+- **Sponsor store:** all packages now come from MAP's 2027 booklet (PickleFest, Toss for the Cause, Match My Mocha, Community Impact Days, program and building sponsorships).
+- **Events:** real venues, dates and times; bowling couple ticket is $150; Toss check-in 10 AM at Cobblestone Farm Park.
+- **About:** the six real housing sites.
+- [ ] Confirm PickleFest year (booklet sponsor page says June 11–12, 2027; flyer and calendar say June 9–10, 2028).
+- [ ] Confirm where the pantry is and its hours.
+- [ ] Add MAP's video (embed link needed).
+- Target launch: mid-January 2027.
+
 ## Nov 27, 2026 update (from Mara's annual report + partner flyer)
 
 - **Representative Payee online intake (mockup).** A five-stop intake on `representative-payee.html#intake`: about you, benefits, bills, documents, review and sign. As the applicant types, a live **case file** builds the payee team's view: monthly budget, spending money left, payment calendar, document status and flags (rent burden, benefits arriving after rent is due, payee required, outside the service area). Nothing is sent yet. At launch it posts to the payee team's queue.

@@ -16,18 +16,12 @@ LI = "https://www.linkedin.com/company/michigan-ability-partners-org/"
 VET_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdZfl0LH-_Tljt6bAVBvBFEwmQUhuw_79Rj9YCwtWRE-f9SfQ/viewform?usp=sf_link"
 INKIND_PDF = "https://www.mapagency.org/_files/ugd/412849_132bef592c944ed2a35976db90d595f2.pdf"
 
-# The Housing program page was cut (Nov 2026) and Food Pantry took its place as Line 01.
-# Set SHOW_HOUSING = True and restore its LINES entry to bring the Housing page back.
-SHOW_HOUSING = False
-HOUSING_LINE = dict(n="01", name="Housing", page="housing.html", c="var(--l-housing)",
-                    short="Permanent supportive housing, rent help and one-on-one support to stay housed.")
-
 # ---- Revenue features (fill these in from MAP's emails before launch) ----
 LEGAL = "Michigan Ability Partners"          # full legal name on every giving / ticket / sponsor page
 TAX_ID = "38-2595768"
 BONFIRE = "https://www.bonfire.com/"         # TODO: MAP's Bonfire store / campaign URL
 ROXANN_VIDEO = ""                            # TODO: Roxann's winter message (YouTube/Vimeo embed URL)
-BOWLING_VENUE = "Venue to be confirmed"      # TODO: from MAP's event calendar PDF
+BOWLING_VENUE = "Lucky Strike Bowling Lanes, 1950 S. Industrial Hwy., Ann Arbor"
 
 # ---- MAP's existing photos (served from their current Wix media library) ----
 IMG = {
@@ -105,14 +99,14 @@ NAV = [
 ]
 
 LINES = {
-    "pantry": dict(n="01", name="Food Pantry", page="food-pantry.html", c="var(--l-housing)",
-                   short="Groceries and essentials for MAP participants, so rent and food don't compete."),
+    "housing": dict(n="01", name="Housing", page="housing.html", c="var(--l-housing)",
+                    short="Permanent supportive housing, rent help and one-on-one support to stay housed."),
     "payee": dict(n="02", name="Representative Payee", page="representative-payee.html", c="var(--l-payee)",
                   short="An SSA-approved payee who pays the essentials first and helps you budget."),
     "vets": dict(n="03", name="Veteran Services", page="veteran-services.html", c="var(--l-vets)",
                  short="Job training, placement and follow-up for Veterans facing homelessness."),
-    "evict": dict(n="04", name="Eviction Prevention", page="eviction-prevention.html", c="var(--l-evict)",
-                  short="Up to $3,000 for Washtenaw County renters with an eviction summons."),
+    "pantry": dict(n="04", name="Food Pantry", page="food-pantry.html", c="var(--l-evict)",
+                   short="Healthy fresh and frozen food, open to the public three days a week."),
 }
 
 
@@ -367,10 +361,10 @@ home = f"""
     <div class="lines" data-lines>
       <div class="lines__junction" aria-hidden="true"><svg></svg><span class="lines__origin">You are here</span></div>
       <div class="lines__rows">
-        {line_card('pantry', ['Ask your MAP team', 'Pantry visit', 'Groceries home', 'Come back as needed', 'Food on the table'])}
+        {line_card('housing', ['HAWC referral', 'Find a home', 'Move-in help', 'Ongoing support', 'Stay housed'])}
         {line_card('payee', ['Apply', 'First meeting', 'Budget together', 'Bills paid first', 'Stability'])}
         {line_card('vets', ['Referral', 'Job readiness', 'Training', 'Placement', 'Steady work'])}
-        {line_card('evict', ['Court summons', 'Inquiry form', 'Team review', 'Up to $3,000', 'Stay home'])}
+        {line_card('pantry', ['Pantry day', 'Check in', 'Fresh + frozen food', 'Other support', 'Food on the table'])}
       </div>
     </div>
   </div>
@@ -381,7 +375,7 @@ home = f"""
     <div class="sec-head">
       <div class="kicker rv">Trip planner</div>
       <h2 class="h-l rv">Where are you starting from?</h2>
-      <p class="lede rv" style="max-width:none">Two questions. We'll point you to the program that fits, what to bring, and who to call first. Nothing you choose here is saved or sent.</p>
+      <p class="lede rv" style="max-width:none">You are worthy of stability, safety and support, and MAP is here to help. Answer two questions and we'll point you to the program that fits, what to bring, and who to call first. Nothing you choose here is saved or sent.</p>
     </div>
     <div class="planner">
       <form class="planner__q" data-planner onsubmit="return false">
@@ -399,7 +393,7 @@ home = f"""
         <fieldset>
           <legend><span class="n">02</span>Which sounds most like you right now?</legend>
           <div class="opts">
-            <label class="opt"><input type="radio" name="need" value="evict"><span><span><b>I got a court summons for eviction</b><small>Because of rent I haven't been able to pay.</small></span></span></label>
+            <label class="opt"><input type="radio" name="need" value="housing"><span><span><b>I'm homeless or about to lose my home</b><small>And I live with a disability.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="pantry"><span><span><b>I'm having a hard time affording food</b><small>Groceries or meals are hard to cover right now.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="vets"><span><span><b>I'm a Veteran and I want to get back to work</b><small>Housing is unstable or I'm at risk of losing it.</small></span></span></label>
             <label class="opt"><input type="radio" name="need" value="payee"><span><span><b>I need help managing my benefits</b><small>Social Security, SSI or VA money — bills, budgeting, rent.</small></span></span></label>
@@ -429,9 +423,10 @@ home = f"""
     </div>
     <div class="legend-grid">
       <div class="stat rv"><div class="stat__n" data-count="99.4" data-dec="1">99.4<small>%</small></div><p>of Representative Payee participants kept their housing.</p><div class="scalebar" data-pct="99.4"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
+      <div class="stat rv rv-d1"><div class="stat__n" data-count="98">98<small>%</small></div><p>of housing program participants stayed in permanent housing.</p><div class="scalebar" data-pct="98"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv rv-d2"><div class="stat__n" data-count="100">100<small>%</small></div><p>of Veteran and housing participants kept or grew their income.</p><div class="scalebar" data-pct="100"><i></i><i></i><i></i><i></i><i></i><span class="scalebar__fill"></span></div><div class="scalebar__lbl"><span>0</span><span>50</span><span>100</span></div></div>
       <div class="stat rv"><div class="stat__n" data-count="63">63<small>%</small></div><p>of vocational clients held stable employment.</p></div>
-      <div class="stat rv rv-d1"><div class="stat__n" data-count="36545">36,545</div><p>pounds of food distributed to the people we serve.</p></div>
+      <div class="stat rv rv-d1"><div class="stat__n" data-count="19736">19,736</div><p>meals of food from MAP's pantry in 2025.</p></div>
       <div class="stat rv rv-d2"><div class="stat__n" data-count="800">800</div><p>people served every year across five counties.</p></div>
       <div class="stat rv rv-d3"><div class="stat__n" data-count="38">38</div><p>affordable homes MAP owns and operates at six sites.</p></div>
     </div>
@@ -505,7 +500,7 @@ home = f"""
       <figure>{img('truck', 800, 520, 'MAP staff with a Two Men and a Truck crew beside their moving truck')}<figcaption>Community partners</figcaption></figure>
     </div>
     <div class="acts3">
-      <a class="act" href="{DONATE}"><span class="mono">Give</span><h3>Make a gift</h3><p>Tax-deductible support for the food pantry, payee, Veteran and eviction programs.</p><u>Donate securely</u></a>
+      <a class="act" href="{DONATE}"><span class="mono">Give</span><h3>Make a gift</h3><p>Tax-deductible support for housing, payee, Veteran and food pantry programs.</p><u>Donate securely</u></a>
       <a class="act" href="get-involved.html#volunteer"><span class="mono">Volunteer</span><h3>Join a crew</h3><p>Office, food bank, landscaping, workshops, committees and events.</p><u>See roles</u></a>
       <a class="act" href="get-involved.html#give"><span class="mono">Organize</span><h3>Host a drive</h3><p>Rally your company or congregation around a supplies drive or day of service.</p><u>Ways to give</u></a>
     </div>
@@ -513,7 +508,7 @@ home = f"""
 </section>
 """
 page("index.html", "Michigan Ability Partners — Navigation for Real Life",
-     "MAP partners with Veterans and people with disabilities in southeast Michigan with a food pantry, representative payee, employment and eviction prevention.",
+     "MAP partners with Veterans and people with disabilities in southeast Michigan on housing, representative payee, Veteran services and a public food pantry.",
      "home", home)
 
 
@@ -521,7 +516,7 @@ page("index.html", "Michigan Ability Partners — Navigation for Real Life",
 # PROGRAM PAGES
 # =====================================================================
 def program(key, crumb, h1, lede, photo, photo_alt, cap, intro, who_title, who, stops_title, stops, board, faq="", facts="", extra=""):
-    L = LINES.get(key) or HOUSING_LINE
+    L = LINES[key]
     who_li = "".join(f"<li>{w}</li>" for w in who)
     st = "".join(f"<li><div><h3>{a}</h3><p>{b}</p></div></li>" for a, b in stops)
     return ptitle(crumb, f"Line {L['n']} · {L['name']}", h1, lede, L['c']) + f"""
@@ -606,53 +601,53 @@ housing = program(
   <div class="fact rv rv-d1"><b>38</b><span>affordable homes MAP owns and operates</span></div>
   <div class="fact rv rv-d2"><b>6</b><span>sites across Washtenaw County, with more in development</span></div>
 </div></div></section>""")
-if SHOW_HOUSING: page("housing.html", "Housing — Michigan Ability Partners",
+page("housing.html", "Housing — Michigan Ability Partners",
      "Permanent supportive housing, subsidized rent and one-on-one support for people with disabilities experiencing homelessness in Washtenaw County.",
      "programs", housing)
 
 
 pantry = program(
     "pantry", "Programs / Food Pantry",
-    "No one should have to choose between rent and groceries.",
-    "MAP's food pantry puts groceries and everyday essentials in the hands of the people we serve, so more of every check can go to keeping a home.",
+    "Fresh food, three days a week.",
+    "In partnership with Food Gatherers, MAP's food pantry is open to the public every Monday, Wednesday and Friday, with healthy fresh and frozen food for Washtenaw area residents.",
     img("pantry", 900, 1125, "Shelves stocked with food in the MAP pantry"),
-    "", "Fig. MAP's food pantry, stocked by volunteers and donors.",
-    """<p>A tight budget usually breaks at the grocery store first. MAP's pantry closes that gap for participants in our programs, alongside the payee, Veteran and eviction support that keeps them stable.</p>
-<p>Volunteers sort, stock and hand out food, and local donors and drives keep the shelves full all year.</p>""",
-    "The pantry is for",
-    ["People working with a MAP program", "Veterans and people with disabilities MAP serves", "Households stretching a fixed income from month to month"],
-    "How the pantry works.",
-    [("Ask your MAP team", "Tell your case manager, payee or any MAP staff member that food is tight. You can also call either office."),
-     ("Plan a pantry visit", "Staff set up a time for you to pick up food."),
-     ("Take groceries home", "Shelf-stable food and everyday essentials, donated by neighbors and partners."),
-     ("Come back as needed", "Food is never a one-time problem. Your MAP team will help you plan the next visit."),
-     ("Food on the table", "With groceries covered, more of your income goes to rent and bills.")],
-    f"""<div class="board" style="--c:var(--l-housing)">
+    "", "Fig. MAP's food pantry, stocked with Food Gatherers.",
+    """<p>Basic needs are connected. When groceries are covered, more of a fixed income can go to rent, utilities and staying housed.</p>
+<p>MAP runs a full-service pantry three days a week for participants and community members alike. Every visit is also a chance to connect with MAP's housing, payee and Veteran support.</p>""",
+    "The pantry is open to",
+    ["Anyone in the Washtenaw area who needs food", "MAP participants and their households", "Neighbors stretching a fixed or limited income"],
+    "How a pantry visit works.",
+    [("Come on a pantry day", "The pantry is open Monday, Wednesday and Friday. Call ahead if you're not sure of the hours."),
+     ("Check in with MAP staff", "A quick hello at the front desk. No referral needed."),
+     ("Choose your food", "Healthy fresh and frozen food, plus shelf-stable staples from Food Gatherers."),
+     ("Ask about other help", "Staff can connect you with MAP's housing, payee and Veteran programs."),
+     ("Come back any pantry day", "Food needs don't end after one visit, and neither does the pantry.")],
+    f"""<div class="board" style="--c:var(--l-evict)">
   <div class="board__main">
     <div class="kicker">Board here</div>
     <h2 class="h-m">Need food this week?</h2>
-    <p>Call the office nearest you, or tell your MAP case manager or payee. Want to help stock the shelves? Donations and volunteers keep the pantry open.</p>
-    <div class="board__acts"><a class="btn btn--paper" href="tel:+17349756880">Call Ann Arbor</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="get-involved.html#pantry">Donate food</a></div>
+    <p>The pantry is open Monday, Wednesday and Friday. Call for pantry hours. Want to help keep the shelves full? Donations and volunteers make it possible.</p>
+    <div class="board__acts"><a class="btn btn--paper" href="tel:+17349756880">Call for pantry hours</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="get-involved.html#pantry">Support the pantry</a></div>
   </div>
-  <div class="board__side">
-    <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
-    <div><div class="lbl">Jackson</div><a class="big" href="tel:+15178415780">517-841-5780</a></div>
+  <div class="board__side" data-dark>
+    <div><div class="lbl">Open</div><span class="big" style="font-size:1.6rem">Mon · Wed · Fri</span></div>
+    <div><div class="lbl">Ann Arbor office</div><a class="big" style="font-size:1.6rem" href="tel:+17349756880">734-975-6880</a></div>
   </div>
 </div>""",
     facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
-  <div class="fact rv"><b>36,545</b><span>pounds of food went to MAP participants in one year</span></div>
-  <div class="fact rv rv-d1"><b>2</b><span>offices where participants can ask for help</span></div>
-  <div class="fact rv rv-d2"><b>100%</b><span>stocked by volunteers, donors and drives</span></div>
+  <div class="fact rv"><b>24,225</b><span>pounds of food to MAP participants in 2025</span></div>
+  <div class="fact rv rv-d1"><b>19,736</b><span>meals of food distributed in 2025</span></div>
+  <div class="fact rv rv-d2"><b>79</b><span>people visit the pantry each month, on average</span></div>
 </div></div></section>""")
 page("food-pantry.html", "Food Pantry — Michigan Ability Partners",
-     "MAP's food pantry provides groceries and essentials to Veterans and people with disabilities in MAP's programs. 36,545 pounds of food distributed in one year.",
+     "MAP's food pantry, in partnership with Food Gatherers, is open to the public Monday, Wednesday and Friday with healthy fresh and frozen food in the Washtenaw area.",
      "programs", pantry)
 
 # ---- MAP Financial Services (from MAP's 2026 annual report) ----
 FIN = [("01", "Representative Payee", "MAP receives your benefits as your SSA-approved payee and makes sure the essentials are covered."),
        ("02", "Bill Payment", "Rent, utilities and housing costs are paid accurately and on time, every month."),
-       ("03", "Budgeting", "A written budget built with you, adjusted as your income or bills change."),
-       ("04", "Financial Coaching", "One-on-one help securing your benefits, repairing credit and planning ahead.")]
+       ("03", "Payment Budgeting", "A written budget built with an experienced case manager, adjusted as life changes."),
+       ("04", "Credit", "Building and maintaining credit, with one-on-one help securing your benefits.")]
 fin_html = "".join(f'<div class="fin__i rv"><span class="mono">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in FIN)
 payee_fin = f"""<section class="sec sec--tight" style="--c:var(--l-payee)">
   <div class="wrap">
@@ -884,75 +879,7 @@ page("veteran-services.html", "Veteran Services — Michigan Ability Partners",
      "HVRP job training, placement and follow-up support for Veterans experiencing or at risk of homelessness in southeast Michigan.",
      "programs", vets)
 
-evict_form = f"""<section class="sec sec--alt" id="inquiry">
-  <div class="wrap split">
-    <div>
-      <div class="kicker rv">Step 01 · Initial inquiry</div>
-      <h2 class="h-l rv" style="margin:1rem 0 1.25rem">Check if you qualify.</h2>
-      <p class="rv">This short inquiry tells our team the basics. A team member reviews it and contacts you about next steps.</p>
-      <p class="muted rv" style="font-size:1rem">Have your court summons nearby. You may be asked for a copy.</p>
-    </div>
-    <form class="form" data-evict novalidate>
-      <div class="field"><label for="e-name">Full name</label><input id="e-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="e-phone">Phone</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" required></div>
-      <div class="field full"><label for="e-email">Email <span class="muted">(optional)</span></label><input id="e-email" name="email" type="email" autocomplete="email"></div>
-      <div class="field full"><label for="e-addr">Rental address</label><input id="e-addr" name="address" autocomplete="street-address" required><small>Must be in Washtenaw County.</small></div>
-      <div class="field full"><span style="display:block;font-weight:700;margin-bottom:.4rem">Did you receive a court summons for eviction for nonpayment of rent?</span>
-        <div class="radios"><label><input type="radio" name="summons" value="Yes"> Yes</label><label><input type="radio" name="summons" value="No"> No</label></div></div>
-      <div class="field full"><label for="e-owed">Total amount owed</label><input id="e-owed" name="owed" inputmode="decimal" placeholder="$"><small>Assistance is up to $3,000.</small></div>
-      <div class="form__msg" data-msg role="status"></div>
-      <div class="full"><button class="btn btn--teal" type="submit">Send my inquiry {ARR}</button><p class="muted" style="font-size:.875rem;margin-top:.75rem">Opens your email app with your answers filled in, addressed to info@mapagency.org.</p></div>
-    </form>
-  </div>
-</section>"""
-
-evict = program(
-    "evict", "Programs / Eviction Prevention",
-    "Got a summons? You still have a stop before eviction.",
-    "Emergency rent assistance — up to $3,000 — for qualified Washtenaw County residents facing eviction for nonpayment of rent.",
-    img("apt", 900, 760, "A bright living room with keys hanging by the door"),
-    "", "Fig. — The goal is simple: stay in your home.",
-    """<p>When rent falls behind, an eviction summons can feel like the end of the line. It doesn't have to be. MAP's Eviction Prevention Assistance helps qualified households in Washtenaw County catch up and stay put.</p>
-<p>Assistance depends on eligibility and available funds, and processing times vary with how many applications we receive — so start as soon as you get your summons.</p>""",
-    "To apply you must",
-    ["Live in Washtenaw County", "Have received a court summons for eviction due to nonpayment of rent",
-     "Owe $3,000 or less in total — larger balances can't be approved"],
-    "What happens after you apply.",
-    [("Fill out the inquiry", "The short form below helps us see whether you're likely eligible."),
-     ("A team member reviews it", "We look at your information and contact you about next steps."),
-     ("Share your summons", "You may be asked for a copy of the court summons during the application."),
-     ("Assistance is decided", "Eligible households may receive up to $3,000, depending on available funds."),
-     ("Stay in your home", "And if money management is the root of it, ask about our Representative Payee line.")],
-    f"""<div class="board" style="--c:var(--l-evict)">
-  <div class="board__main">
-    <div class="kicker">Board here</div>
-    <h2 class="h-m">Start the inquiry today.</h2>
-    <p>Time matters with a court date. Fill out the inquiry, or call our Ann Arbor office and we'll help you through it.</p>
-    <div class="board__acts"><a class="btn btn--paper" href="#inquiry">Go to the inquiry form</a></div>
-  </div>
-  <div class="board__side" data-dark>
-    <div><div class="lbl">Ann Arbor office</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
-    <div><div class="lbl">Up to</div><span class="big">$3,000</span></div>
-  </div>
-</div>""",
-    faq="""<section class="sec sec--tight"><div class="wrap split">
-  <div><div class="kicker">Questions</div><h2 class="h-m" style="margin-top:1rem">Before you apply.</h2></div>
-  <div class="faq">
-    <details><summary>I live outside Washtenaw County. Can I apply?</summary><p>This fund is for Washtenaw County residents only. Call our Ann Arbor or Jackson office and we'll help you find the right next call — or dial 2-1-1 for local emergency rental help.</p></details>
-    <details><summary>I owe more than $3,000. Should I still apply?</summary><p>Applications with an outstanding balance over $3,000 are denied. Call us anyway — our staff may know of other options.</p></details>
-    <details><summary>I'm behind on rent but haven't received a summons.</summary><p>This program requires a court summons for nonpayment of rent. If you receive Social Security, SSI or VA benefits, our Representative Payee program can help you get ahead of it.</p></details>
-    <details><summary>How long does it take?</summary><p>Processing times vary with the number of applications and available funding. Apply as soon as you can.</p></details>
-  </div>
-</div></section>""",
-    extra=evict_form,
-    facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
-  <div class="fact rv"><b>$3,000</b><span>maximum assistance per eligible household</span></div>
-  <div class="fact rv rv-d1"><b>1</b><span>county served: Washtenaw</span></div>
-  <div class="fact rv rv-d2"><b>2</b><span>steps to start: inquiry, then review</span></div>
-</div></div></section>""")
-page("eviction-prevention.html", "Eviction Prevention — Michigan Ability Partners",
-     "Up to $3,000 in eviction prevention assistance for qualified Washtenaw County residents with a court summons for nonpayment of rent.",
-     "programs", evict)
+# Eviction Prevention was cut in Nov 2026 (grant ended); its page was removed. See git history to restore.
 
 
 # =====================================================================
@@ -990,7 +917,7 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
         <svg viewBox="0 0 400 440" aria-hidden="true">
           <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="mr-l" style="--d:0.00s" d="M30 34 V110 L180.5 260.5 V330" stroke="var(--l-housing)" pathLength="1"/><path class="mr-l" style="--d:0.18s" d="M108 34 V170 L193.5 255.5 V330" stroke="var(--l-payee)" pathLength="1"/><path class="mr-l" style="--d:0.36s" d="M292 34 V170 L206.5 255.5 V330" stroke="var(--l-vets)" pathLength="1"/><path class="mr-l" style="--d:0.54s" d="M370 34 V110 L219.5 260.5 V330" stroke="var(--l-evict)" pathLength="1"/></g>
           <g fill="var(--paper)" stroke="var(--ink)" stroke-width="3"><circle class="mr-s" style="--d:0.60s" cx="30" cy="80" r="5.5"/><circle class="mr-s" style="--d:0.75s" cx="108" cy="125" r="5.5"/><circle class="mr-s" style="--d:0.90s" cx="292" cy="125" r="5.5"/><circle class="mr-s" style="--d:1.05s" cx="370" cy="80" r="5.5"/></g>
-          <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="9.5" font-weight="600" letter-spacing=".8" fill="var(--ink-3)"><circle cx="30" cy="34" r="7" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="4"/><text x="30" y="16" text-anchor="middle">PANTRY</text><circle cx="108" cy="34" r="7" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="4"/><text x="108" y="16" text-anchor="middle">PAYEE</text><circle cx="292" cy="34" r="7" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="4"/><text x="292" y="16" text-anchor="middle">VETERANS</text><circle cx="370" cy="34" r="7" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="4"/><text x="370" y="16" text-anchor="middle">EVICTION</text></g>
+          <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="9.5" font-weight="600" letter-spacing=".8" fill="var(--ink-3)"><circle cx="30" cy="34" r="7" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="4"/><text x="30" y="16" text-anchor="middle">HOUSING</text><circle cx="108" cy="34" r="7" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="4"/><text x="108" y="16" text-anchor="middle">PAYEE</text><circle cx="292" cy="34" r="7" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="4"/><text x="292" y="16" text-anchor="middle">VETERANS</text><circle cx="370" cy="34" r="7" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="4"/><text x="370" y="16" text-anchor="middle">PANTRY</text></g>
           <g class="mr-trains"><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-housing)" stroke-width="2.5"><animateMotion dur="7.0s" begin="-2.0s" repeatCount="indefinite" path="M30 34 V110 L180.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-payee)" stroke-width="2.5"><animateMotion dur="7.9s" begin="-2.7s" repeatCount="indefinite" path="M108 34 V170 L193.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-vets)" stroke-width="2.5"><animateMotion dur="8.8s" begin="-3.4s" repeatCount="indefinite" path="M292 34 V170 L206.5 255.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle class="mr-t" r="4.5" fill="var(--paper)" stroke="var(--l-evict)" stroke-width="2.5"><animateMotion dur="9.7s" begin="-4.1s" repeatCount="indefinite" path="M370 34 V110 L219.5 260.5 V330" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g>
           <rect class="mr-hub" x="166" y="322" width="68" height="22" rx="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
           <g class="mr-home"><g transform="translate(200 389) scale(1.45) translate(-200 -389)">
@@ -1037,7 +964,7 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
 <section class="sec sec--alt">
   <div class="wrap split">
     <div><div class="kicker rv">Who we serve</div><h2 class="h-l rv" style="margin:1rem 0 1.25rem">800 people a year.</h2>
-      <p class="rv">MAP's 30 staff across two offices work with people facing some of life's hardest stretches, often more than one at a time.</p></div>
+      <p class="rv">MAP's 30 staff across two offices serve individuals, families and Veterans facing homelessness, disability or extremely low income, often more than one at a time.</p></div>
     <div>
       <div class="serve rv"><span>Disabilities</span><span>Mental illness</span><span>Addiction</span><span>Poverty</span><span>Housing instability</span><span>Veteran reintegration</span></div>
       <div class="facts" style="margin-top:2rem"><div class="fact"><b>800</b><span>people served each year</span></div><div class="fact"><b>30</b><span>staff at two sites, most with degrees in human services</span></div><div class="fact"><b>40</b><span>years of service</span></div></div>
@@ -1049,10 +976,12 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
   <div class="wrap">
     <div class="sec-head"><div class="kicker">MAP properties</div><h2 class="h-l">38 homes. Six sites.</h2><p class="lede" style="max-width:none">MAP owns and operates 38 units of affordable housing across Washtenaw County, and works with partner organizations on single and shared homes for Veterans and people with disabilities.</p></div>
     <div class="props">
+      <div><b>Willow Pond</b><span>Washtenaw County</span></div>
       <div><b>Whispering Creek</b><span>REACH's first rehab, renovated again in 2020</span></div>
       <div><b>Maple View</b><span>Major renovation completed in 2024</span></div>
-      <div><b>Willow Pond</b><span>Affordable housing in Washtenaw County</span></div>
-      <div><b>Single-family homes</b><span>Three houses across the county</span></div>
+      <div><b>Kilbrennan</b><span>Washtenaw County</span></div>
+      <div><b>Hemlock</b><span>Washtenaw County</span></div>
+      <div><b>Rockland</b><span>Washtenaw County</span></div>
     </div>
   </div>
 </section>
@@ -1093,17 +1022,21 @@ page("about.html", "About — Michigan Ability Partners",
 # =====================================================================
 # Each row on the departure board. status: tickets | sponsor | soon | save
 EVENTS = [
-    dict(when="Apr 2, 2027", day="Fri", time="Morning", name="Match My Mocha", sub="Coffee outreach · morning 1 of 3",
-         c="var(--l-vets)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a morning"),
-    dict(when="Apr 8, 2027", day="Thu", time="5–9 PM", name="Impact Championship Bowling & Billiards", sub="Fundraiser · tickets from $100",
+    dict(when="Apr 2, 2027", day="Fri", time="8 AM–Noon", name="Match My Mocha", sub="Carrigan Cafe · Saline",
+         c="var(--l-vets)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a cafe"),
+    dict(when="Apr 8, 2027", day="Thu", time="5–9 PM", name="Impact Championship Bowling & Billiards", sub="Lucky Strike · Ann Arbor · from $100",
          c="var(--l-payee)", status="tickets", href="#bowling", act="Get tickets"),
-    dict(when="Spring 2027", day="TBA", time="Mornings", name="Match My Mocha", sub="Coffee outreach · mornings 2 & 3",
-         c="var(--l-vets)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a morning"),
-    dict(when="2027", day="TBA", time="All day", name="Community Impact Days", sub="Two volunteer days at MAP homes",
+    dict(when="May 19–21, 2027", day="Wed–Fri", time="Times TBA", name="Spring Community Impact Days", sub="Clean-up and planting at MAP properties",
          c="var(--l-housing)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a day"),
-    dict(when="Sep 11, 2027", day="Sat", time="Check-in 5 PM", name="Toss for the Cause Cornhole", sub="Fundraiser · $20 per player",
+    dict(when="Sep 11, 2027", day="Sat", time="Check-in 10 AM", name="Toss for the Cause Cornhole", sub="Cobblestone Farm Park · $20 per player",
          c="var(--l-evict)", status="soon", href="#cornhole", act="Details"),
-    dict(when="2028", day="—", time="Save the date", name="PickleFest 2028", sub="Pickleball tournament fundraiser",
+    dict(when="Oct 1, 2027", day="Fri", time="8 AM–Noon", name="Match My Mocha", sub="Argus Farm Stop · Packard Cafe",
+         c="var(--l-vets)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a cafe"),
+    dict(when="Oct 27–29, 2027", day="Wed–Fri", time="Times TBA", name="Autumn Community Impact Days", sub="Clean-up and planting at MAP properties",
+         c="var(--l-housing)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a day"),
+    dict(when="Nov 30, 2027", day="Tue", time="8 AM", name="Match My Mocha · Giving Tuesday", sub="Vito's Espresso · Spring Arbor",
+         c="var(--l-vets)", status="sponsor", href="sponsor.html#cat-events", act="Sponsor a cafe"),
+    dict(when="June 2028", day="Fri–Sat", time="Dates TBA", name="PickleFest", sub="Washtenaw Farm Council Grounds",
          c="var(--teal-lt)", status="save", href="#picklefest", act="Get notified"),
 ]
 STATUS = {"tickets": "Tickets on sale", "sponsor": "Sponsors wanted", "soon": "Registration this summer", "save": "Save the date"}
@@ -1149,10 +1082,10 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
     <figure class="rv">{img('pantry', 900, 900, 'Shelves stocked with food in the MAP pantry')}<figcaption>Fig. MAP's food pantry</figcaption></figure>
     <div class="pantry__txt">
       <div class="kicker rv">Food pantry</div>
-      <div class="pantry__n rv" style="margin:1rem 0 .75rem">36,545<small>lbs</small></div>
-      <h2 class="h-m rv" style="margin-bottom:1rem">of food went to MAP participants in one year.</h2>
-      <p class="rv">A full pantry means one less choice between rent and groceries. Volunteers sort, stock and hand out food, and donations of shelf-stable food keep the shelves full all year.</p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="food-pantry.html">How the pantry works</a></div>
+      <div class="pantry__n rv" style="margin:1rem 0 .75rem">19,736<small>meals</small></div>
+      <h2 class="h-m rv" style="margin-bottom:1rem">of food went out from MAP's pantry in 2025.</h2>
+      <p class="rv">That's 24,225 pounds, with 79 people a month on average. In partnership with Food Gatherers, the pantry is open to the public Monday, Wednesday and Friday. Volunteers sort, stock and hand out food, and donations keep the shelves full all year.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="food-pantry.html">About the pantry</a></div>
     </div>
   </div>
 </section>
@@ -1254,7 +1187,7 @@ contact = ptitle("Contact", "Contact", "Call, stop by, or write.",
       <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="c-email">Email or phone</label><input id="c-email" name="reply" required></div>
       <div class="field full"><label for="c-topic">What's this about?</label>
-        <select id="c-topic" name="topic"><option>General question</option><option>Housing</option><option>Representative Payee</option><option>Veteran Services</option><option>Eviction Prevention</option><option>Volunteering or giving</option><option>Partnership or media</option></select></div>
+        <select id="c-topic" name="topic"><option>General question</option><option>Housing</option><option>Representative Payee</option><option>Veteran Services</option><option>Food Pantry</option><option>Volunteering or giving</option><option>Partnership or media</option></select></div>
       <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
       <div class="form__msg" data-msg role="status"></div>
       <div class="full"><button class="btn btn--teal" type="submit">Send message {ARR}</button><p class="muted" style="font-size:.875rem;margin-top:.75rem">Opens your email app, addressed to info@mapagency.org.</p></div>
@@ -1299,7 +1232,7 @@ RECEIPT = f"""
 </div>
 """
 
-TICKETS = [("single", "Single", "One player", 100), ("couple", "Couple", "Two players", 180), ("lane", "Lane of 6", "Your own lane for six", 500)]
+TICKETS = [("single", "Single", "One player", 100), ("couple", "Couple", "Two players", 150), ("lane", "Lane of 6", "Your own lane for six", 500)]
 
 
 tix_rows = "".join(f"""<div class="tix__row" data-tix="{k}" data-price="{p}">
@@ -1330,14 +1263,14 @@ events = ptitle("Events &amp; tickets", "2027 season", "Every event moves someon
       <h2 class="h-l" style="margin:1.25rem 0 1.5rem">Impact Championship Bowling &amp; Billiards</h2>
       <dl class="bowl__facts">
         <div><dt>Date</dt><dd>Thursday, April 8, 2027</dd></div>
-        <div><dt>Time</dt><dd>5:00–9:00 PM</dd></div>
+        <div><dt>Time</dt><dd>Bowling 5–7 PM · Billiards 5–9 PM</dd></div>
         <div><dt>Where</dt><dd>{BOWLING_VENUE}</dd></div>
         <div><dt>Benefits</dt><dd>{LEGAL}</dd></div>
       </dl>
       <div class="count" data-countdown="2027-04-08T17:00:00-04:00" aria-label="Countdown to the event">
         <div><b data-cd="d">--</b><span>days</span></div><div><b data-cd="h">--</b><span>hours</span></div><div><b data-cd="m">--</b><span>min</span></div>
       </div>
-      <p class="muted-ink">Bring a team, a date or your whole office. Every dollar funds housing, payee and Veteran programs across five counties. Prefer to buy by phone? Call 734-975-6880, ext. 222, and ask for Mara or Jan.</p>
+      <p class="muted-ink">MAP's first annual tournament. Every ticket includes two hours of bowling plus billiards, a pizza and wings buffet, and two adult beverage tickets (ID required). Bring a team, a date or your whole office. Every dollar funds housing, payee and Veteran programs across five counties. Prefer to buy by phone? Call 734-975-6880, ext. 222, and ask for Mara or Jan.</p>
     </div>
     <form class="tix" data-tickets novalidate>
       <div class="tix__top"><span class="mono">Buy tickets</span><span class="mono">Secure checkout · Qgiv</span></div>
@@ -1356,11 +1289,12 @@ events = ptitle("Events &amp; tickets", "2027 season", "Every event moves someon
 <section class="sec sec--alt" id="cornhole">
   <div class="wrap split">
     <div><div class="kicker">Sep 11, 2027 · Fundraiser</div><h2 class="h-l" style="margin:1rem 0 1.25rem">Toss for the Cause Cornhole</h2>
-      <p>Check in at 5 PM. Registration is $20 per player, with food and drinks for a suggested $60 donation per person. Registration opens this summer, and you can prepay online or pay at the event.</p>
+      <p>Cobblestone Farm Park, 2781 Packard St., Ann Arbor. Check-in opens at 10 AM and adult games start at 1 PM. Registration is $20 per adult player and opens July 1, 2027. Food and drinks are $60 per person, kids under 10 eat free, and the top teams win cash prizes. Live music all day.</p>
+      <p class="muted" style="font-size:1rem">Reigning champions: Coval Construction, Manchester's own "Toss Daddies."</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="sponsor.html#cat-events">Sponsor a board {ARR}</a><a class="btn btn--ghost" href="mailto:info@mapagency.org?subject=Toss%20for%20the%20Cause%20%E2%80%94%20remind%20me">Remind me</a></div>
     </div>
-    <div id="picklefest"><div class="kicker">2028 · Save the date</div><h2 class="h-l" style="margin:1rem 0 1.25rem">PickleFest 2028</h2>
-      <p>MAP's pickleball tournament returns in 2028. Leave your email and you'll be first to hear when courts and sponsorships open.</p>
+    <div id="picklefest"><div class="kicker">June 2028 · Save the date</div><h2 class="h-l" style="margin:1rem 0 1.25rem">PickleFest</h2>
+      <p>MAP's pickle party: pickle everything, plus pickleball. Washtenaw Farm Council Grounds, Friday 4–7 PM by reservation and Saturday noon–7 PM, $10 entry. Leave your email and you'll hear first when dates and sponsorships open.</p>
       <form class="notify" data-notify novalidate><label class="vh" for="pf-email">Email</label><input id="pf-email" type="email" name="email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Notify me</button><div class="form__msg" data-msg role="status"></div></form>
     </div>
   </div>
@@ -1381,27 +1315,35 @@ page("events.html", f"Events & Tickets — {LEGAL}",
 # =====================================================================
 # SPONSORSHIP STORE
 # =====================================================================
-# PREVIEW DATA: names/prices/slots are stand-ins until MAP's 2027 sponsor booklet is loaded.
-# Real anchors from MAP: tiers run from $250 (Helping Hand) to $100,000 (Willow Pond).
 SPONSORS = [
-    # cat, id, name, price, slots_total, slots_left, line color, perks
-    ("events", "bb-present", "Bowling & Billiards — Presenting", 5000, 1, 1, "var(--l-payee)", ["Name on all event signage and tickets", "Two lanes for your team", "Logo on the event page"]),
-    ("events", "bb-lane", "Bowling & Billiards — Lane", 500, 16, 11, "var(--l-payee)", ["Your logo at one lane", "Recognition from the stage"]),
-    ("events", "bb-table", "Bowling & Billiards — Billiards table", 350, 8, 5, "var(--l-payee)", ["Your name on one table", "Listed on the event page"]),
-    ("events", "mocha", "Match My Mocha — Morning", 1000, 3, 2, "var(--l-vets)", ["Host one coffee morning", "Your logo on cups and signage"]),
-    ("events", "impact", "Community Impact Day", 1500, 2, 2, "var(--l-housing)", ["Your team leads a volunteer day", "Supplies covered for one MAP home"]),
-    ("events", "corn-present", "Toss for the Cause — Presenting", 2500, 1, 1, "var(--l-evict)", ["Name on the tournament bracket", "Two teams entered free"]),
-    ("events", "corn-board", "Toss for the Cause — Board", 250, 20, 14, "var(--l-evict)", ["Your logo on one set of boards"]),
-    ("events", "pickle", "PickleFest 2028 — Court", 750, 6, 6, "var(--teal-lt)", ["Your name on one court", "Early sponsor recognition"]),
-    ("programs", "helping-hand", "Helping Hand", 250, 0, 0, "var(--l-housing)", ["Supports any MAP program", "Listed on our sponsor wall"]),
-    ("programs", "stock", "Stock the Pantry", 500, 0, 0, "var(--l-housing)", ["Helps keep the food pantry shelves full", "Listed on our sponsor wall"]),
-    ("programs", "vet-ready", "Veteran Job-Ready", 1000, 0, 0, "var(--l-vets)", ["Training and work gear for one Veteran"]),
-    ("programs", "payee", "Payee Partner", 2500, 0, 0, "var(--l-payee)", ["A year of payee support for participants"]),
-    ("programs", "evict", "Keep a Family Home", 3000, 10, 7, "var(--l-evict)", ["Covers one full Eviction Prevention award"]),
-    ("programs", "pantry-champion", "Food Pantry Champion", 10000, 4, 3, "var(--l-housing)", ["Annual food pantry sponsor", "Recognition in MAP's annual report"]),
-    ("buildings", "garden", "Gardens & Grounds", 5000, 6, 4, "var(--l-housing)", ["Landscaping for one MAP property for a year"]),
-    ("buildings", "home", "Sponsor a Home", 25000, 6, 5, "var(--l-housing)", ["Your name at one MAP home", "A plaque at the entry"]),
-    ("buildings", "willow-pond", "Willow Pond", 100000, 1, 1, "var(--teal)", ["Naming recognition for Willow Pond", "Personal partnership with MAP's leadership"]),
+    # cat, id, name, price, slots (0 = unlimited), line color, perks — from MAP's 2027 sponsorship booklet
+    ("events", "pf-present", "PickleFest · Presenting", 15000, 1, 1, "var(--teal-lt)", ["“Presented by” naming and the largest logo on all marketing", "Speaking spot on opening night", "Six VIP dinner tickets for Friday night", "Your name or logo on the front of the event t-shirt"]),
+    ("events", "pf-vip", "PickleFest · VIP Dinner", 10000, 1, 1, "var(--teal-lt)", ["Naming rights to the Friday VIP dinner", "Your logo on the menu and table centerpieces", "Four VIP dinner tickets", "A tasting table for your products"]),
+    ("events", "pf-tasting", "PickleFest · Tasting", 5000, 4, 4, "var(--teal-lt)", ["Your logo on the tasting passports", "Recognition at VIP tasting stations", "Judge the People's Pickle Choice Award", "Two VIP dinner tickets ($120 value)"]),
+    ("events", "pf-zone", "PickleFest · Activity Zone", 2500, 2, 2, "var(--teal-lt)", ["Naming rights to the games area", "Your branding at euchre, cornhole and dart stations", "One VIP dinner ticket or a tasting table"]),
+    ("events", "pf-bev", "PickleFest · Beverage", 1000, 5, 5, "var(--teal-lt)", ["Your logo at beverage stations and on the welcome sign", "Your name on the back of the event t-shirt"]),
+    ("events", "pf-community", "PickleFest · Community", 500, 10, 10, "var(--teal-lt)", ["Recognition on MAP's website and social media", "Judge the People's Pickle Choice Award"]),
+    ("events", "pf-friends", "PickleFest · Friends of MAP", 250, 0, 0, "var(--teal-lt)", ["Your name on the sign at the event entry", "Featured on MAP's social media"]),
+    ("events", "tc-present", "Toss for the Cause · Presenting", 5500, 1, 1, "var(--l-evict)", ["Exclusive presenting naming rights and the largest logo", "Your logo on marketing, the t-shirt and the brackets", "Speak at the event, plus a table for your materials", "2 player entries and 4 lunch tickets"]),
+    ("events", "tc-music", "Toss for the Cause · Music", 2500, 2, 2, "var(--l-evict)", ["Co-sponsor the event music, with your logo by the stage", "A table at the event for your materials", "Your logo on day-of materials and the t-shirt", "2 lunch tickets and 1 player entry"]),
+    ("events", "tc-food", "Toss for the Cause · Food & Beverage", 2000, 2, 2, "var(--l-evict)", ["A professional sign in the food and beverage area", "Your logo on day-of signage and the t-shirt", "1 lunch ticket and 1 player entry"]),
+    ("events", "tc-boards", "Toss for the Cause · Branded Boards", 1600, 30, 30, "var(--l-evict)", ["A pair of tournament boards with your logo", "Two years on display at Toss for the Cause", "Add a third year for $400", "Commit by March 25, 2027 for a free lunch ($60)"]),
+    ("events", "tc-tourney", "Toss for the Cause · Tournament", 1500, 10, 10, "var(--l-evict)", ["Your logo on day-of signage and the t-shirt", "A table at the event, or 5 drink tickets", "Your materials in MAP's lobby for a year", "1 lunch ticket and 1 player entry"]),
+    ("events", "tc-vets", "Toss for the Cause · Veterans Tribute", 750, 1, 1, "var(--l-evict)", ["Your name and logo tied to the Veterans tribute", "Your logo on all day-of materials", "Thanked from the stage"]),
+    ("events", "tc-community", "Toss for the Cause · Community", 500, 0, 0, "var(--l-evict)", ["Your name on signs at the event", "Your materials on display for a year", "Recognized twice on MAP's social media"]),
+    ("events", "mocha-apr", "Match My Mocha · Carrigan Cafe, Apr 2", 1500, 1, 1, "var(--l-vets)", ["100 coffees for the community, on you", "Your brand on all event materials", "1 social media post and a year on MAP's website", "Featured in MAP's e-newsletter"]),
+    ("events", "mocha-oct", "Match My Mocha · Argus Farm Stop, Oct 1", 1500, 1, 1, "var(--l-vets)", ["100 coffees for the community, on you", "Your brand on all event materials", "1 social media post and a year on MAP's website", "Featured in MAP's e-newsletter"]),
+    ("events", "mocha-nov", "Match My Mocha · Vito's Espresso, Nov 30", 1500, 1, 1, "var(--l-vets)", ["100 coffees for the community, on you", "Your brand on all event materials", "1 social media post and a year on MAP's website", "Featured in MAP's e-newsletter"]),
+    ("events", "mocha-friends", "Match My Mocha · Friends", 500, 0, 0, "var(--l-vets)", ["Pick your favorite cafe", "1 social media post", "Featured in MAP's monthly e-newsletter"]),
+    ("events", "impact-spring", "Spring Community Impact Day", 2500, 1, 1, "var(--l-housing)", ["Presented as “Your Company Impact Day”", "Your logo on yard signs at four MAP properties", "1 social post, a year on MAP's website, e-newsletter feature"]),
+    ("events", "impact-autumn", "Autumn Community Impact Day", 2500, 1, 1, "var(--l-housing)", ["Presented as “Your Company Impact Day”", "Your logo on yard signs at four MAP properties", "1 social post, a year on MAP's website, e-newsletter feature"]),
+    ("events", "impact-hand", "Community Impact Day · Helping Hand", 250, 0, 0, "var(--l-housing)", ["Supports the spring or autumn day", "Featured in 1 MAP social media post"]),
+    ("programs", "housing-stability", "Housing Stability Sponsor", 5000, 0, 0, "var(--l-housing)", ["Supports Permanent Supportive Housing", "Your logo on 500 laundry baskets for MAP clients", "A year in MAP's Ann Arbor and Jackson lobbies", "5 social posts, a year on the website, e-newsletter feature"]),
+    ("programs", "pantry-champion", "Food Pantry Champion", 2500, 0, 0, "var(--l-evict)", ["Supports MAP's food pantry", "Your logo on 500 canvas grocery tote bags", "An 8″ × 8″ sign by the pantry", "1 social post, a year on the website, e-newsletter spot"]),
+    ("programs", "safety", "Safety Sponsor", 1500, 0, 0, "var(--l-payee)", ["Supports Representative Payee services", "Your logo on 500 eyeglass cloths or 250 LED flashlights", "1 social post, a year on the website, e-newsletter spot"]),
+    ("buildings", "legacy", "Anniversary Legacy Partner", 10000, 0, 0, "var(--teal)", ["Building and improvement gifts of $10,000 or more in 2027", "Share the stage with CEO Jan Little at a 2027 anniversary celebration"]),
+    ("buildings", "mapleview", "Mapleview · Maple Leaf Sponsor", 50000, 1, 1, "var(--l-housing)", ["$50,000 toward a new roof and building upgrades", "A 4′ × 8′ sign with your name at the Mapleview entrance for 20 years"]),
+    ("buildings", "willow-pond", "Willow Pond · Fresh Start Sponsor", 100000, 1, 1, "var(--teal)", ["Builds a laundry facility at Willow Pond", "Three permanent signs for 20 years: lobby, roadside entry and laundry room"]),
 ]
 CATS = [("events", "Events"), ("programs", "Programs"), ("buildings", "Buildings")]
 
@@ -1410,8 +1352,8 @@ def sponsor_cards():
     out = []
     for cat, sid, name, price, tot, left, c, perks in SPONSORS:
         big = price >= 10000
-        slots = (f'<div class="pk__slots"><span><b>{left}</b> of {tot} left</span><i style="--p:{left/tot*100:.0f}%"></i></div>'
-                 if tot else '<div class="pk__slots pk__slots--open"><span>Open to everyone</span></div>')
+        slots = (f'<div class="pk__slots pk__slots--open"><span><b>{tot}</b> available</span></div>'
+                 if tot else '<div class="pk__slots pk__slots--open"><span>Unlimited</span></div>')
         btn = (f'<button class="btn btn--ghost" type="button" data-talk="{sid}">Talk with us</button>' if big
                else f'<button class="btn" type="button" data-add="{sid}">Add {ARR}</button>')
         li = "".join(f"<li>{p}</li>" for p in perks)
@@ -1419,7 +1361,7 @@ def sponsor_cards():
         out.append(f"""<article class="pk" data-cat="{cat}" data-id="{sid}" data-name="{name}" data-price="{price}" style="--c:{c}">
   <span class="pk__cat mono"><i></i>{dict(CATS)[cat]}</span>
   {flyer}<h3>{name}</h3>
-  <div class="pk__price">${price:,}</div>
+  <div class="pk__price">${price:,}{"+" if sid == "legacy" else ""}</div>
   <ul>{li}</ul>
   {slots}
   {btn}
@@ -1439,7 +1381,7 @@ sponsor = ptitle("Sponsor MAP", "2027 sponsorships", "Put your name on the route
             <button type="button" data-filter="all" aria-pressed="true">All</button>
             {''.join(f'<button type="button" data-filter="{k}" aria-pressed="false" id="cat-{k}">{v}</button>' for k, v in CATS)}
           </div>
-          <span class="mono store__note">From $250 Helping Hand to $100,000 Willow Pond</span>
+          <span class="mono store__note">Toss for the Cause forms due July 9, 2027 · Branded boards by March 25</span>
         </div>
         <div class="pks">{sponsor_cards()}</div>
       </div>
@@ -1456,7 +1398,7 @@ sponsor = ptitle("Sponsor MAP", "2027 sponsorships", "Put your name on the route
           </fieldset>
           <div class="form__msg" data-msg role="status"></div>
           <button class="btn btn--teal" type="submit">Continue {ARR}</button>
-          <small>Paid directly to {LEGAL} · Tax ID {TAX_ID}</small>
+          <small>Paid directly to {LEGAL} · Tax ID {TAX_ID}. Paying by check? Make it payable to {LEGAL}, 3810 Packard St., Ste. 260, Ann Arbor, MI 48108.</small>
         </form>
       </aside>
     </div>
@@ -1471,6 +1413,7 @@ sponsor = ptitle("Sponsor MAP", "2027 sponsorships", "Put your name on the route
     <div class="hcase__b">
       <p class="lede" style="color:var(--paper)">A sponsorship pays for safe moves into permanent housing. It closes the gap between leaving the hospital and having a stable place to live.</p>
       <p>That means fewer preventable readmissions, less strain on local healthcare, and a culture of care across Washtenaw County. For employers, it supports employee wellness and reduced absenteeism.</p>
+      <blockquote style="margin:1.5rem 0 0;padding-left:1rem;border-left:3px solid var(--teal-lt)"><p style="font-size:1.15rem;margin:0 0 .4rem">&ldquo;When people have the resources they need to live safely and independently, everyone benefits.&rdquo;</p><cite class="mono" style="font-size:.75rem;opacity:.7;font-style:normal">Jan Little · CEO</cite></blockquote>
       <ul class="hcase__list">
         <li>Safe homes<span>Stable people</span></li>
         <li>Healthy people<span>Stronger communities</span></li>
@@ -1483,7 +1426,7 @@ sponsor = ptitle("Sponsor MAP", "2027 sponsorships", "Put your name on the route
 <section class="sec sec--ink sec--tight" id="talk">
   <div class="wrap split">
     <div><div class="kicker">Gifts of $10,000 and more</div><h2 class="h-l" style="margin:1rem 0 1.25rem">Let's talk first.</h2>
-      <p class="lede">Naming gifts and annual partnerships are shaped together. Tell us a little and MAP's development team will reach out personally.</p></div>
+      <p class="lede">Naming gifts and annual partnerships are shaped together. Tell us a little and Mara MacKay will reach out personally, or call her at 734-975-6880 ext. 222 or 734-417-9359.</p></div>
     <form class="form" data-talkform novalidate>
       <div class="field"><label for="tk-name">Your name</label><input id="tk-name" name="name" autocomplete="name"></div>
       <div class="field"><label for="tk-org">Business</label><input id="tk-org" name="org" autocomplete="organization"></div>
@@ -1504,10 +1447,10 @@ page("sponsor.html", f"Sponsor — {LEGAL}",
 # MEDIA & SUCCESS STORIES
 # =====================================================================
 STORIES = [
-    ("pantry", "pantry", "A full table", "36,545 lbs", "of food went to MAP participants in one year."),
+    ("housing", "key", "Keys in hand", "98%", "of housing participants stayed in permanent housing."),
     ("payee", "budget", "Bills paid first", "99.4%", "of Representative Payee participants kept their housing."),
     ("vets", "vets", "Back to work", "100%", "of Veteran participants kept or grew their income."),
-    ("evict", "apt", "Still home", "$3,000", "can stop an eviction for a Washtenaw County family."),
+    ("pantry", "pantry", "Fresh food, three days a week", "19,736", "meals went out from MAP's food pantry in 2025."),
 ]
 
 

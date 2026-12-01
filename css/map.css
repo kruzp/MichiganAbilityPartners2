@@ -267,7 +267,7 @@ button { font: inherit; color: inherit; }
 .line--housing { --c: var(--l-housing); }
 .line--payee { --c: var(--l-payee); }
 .line--vets { --c: var(--l-vets); }
-.line--evict { --c: var(--l-evict); }
+.line--evict, .line--pantry { --c: var(--l-evict); }
 .line:nth-child(2) .line__rail { transition-delay: .12s; }
 .line:nth-child(3) .line__rail { transition-delay: .24s; }
 .line:nth-child(4) .line__rail { transition-delay: .36s; }
@@ -324,7 +324,7 @@ button { font: inherit; color: inherit; }
 
 .ticket { background: var(--paper); color: var(--ink); border-radius: 4px; overflow: hidden; }
 .ticket__band { background: var(--c, var(--ink-2)); color: #fff; padding: .9rem 1.4rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .4s; }
-.ticket[data-line="evict"] .ticket__band { color: var(--ink); }
+.ticket[data-line="evict"] .ticket__band, .ticket[data-line="pantry"] .ticket__band { color: var(--ink); }
 .ticket__body { padding: 1.5rem 1.4rem 1.6rem; }
 .ticket__empty { padding: 2.5rem 1.4rem; text-align: center; color: var(--ink-3); }
 .ticket__empty svg { margin: 0 auto 1rem; }
@@ -513,7 +513,7 @@ button { font: inherit; color: inherit; }
 .transfer a { z-index: 0; }
 .transfer a:hover::before { height: 100%; }
 .transfer a:hover { color: #fff; }
-.transfer a.t-evict:hover { color: var(--ink); }
+.transfer a.t-evict:hover, .transfer a.t-pantry:hover { color: var(--ink); }
 .transfer .line__code { margin-top: .5rem; }
 .transfer a:hover .line__code { color: inherit; }
 .transfer h3 { font-size: 1.375rem; }
@@ -1035,12 +1035,12 @@ html[data-text="xl"] .ptitle h1 { font-size: clamp(2.3rem, 5.6vw, 5.1rem); }
 @media (max-width: 860px) { .board27 { grid-template-columns: 1fr 1fr; } .board27 > div { padding-left: 0 !important; border-left: 0 !important; padding-right: 1rem; } }
 @media (max-width: 520px) { .board27 { grid-template-columns: 1fr; } }
 
-.props { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
-.props > div { padding: 1.1rem 1.25rem 1.3rem 0; }
-.props > div + div { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.props { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.props > div { padding: 1.1rem 1.25rem 1.3rem 0; border-bottom: 1px solid var(--rule); }
+.props > div:not(:nth-child(3n+1)) { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
 .props b { display: block; font-size: 1.25rem; }
 .props span { color: var(--ink-3); font-size: .9375rem; }
-@media (max-width: 760px) { .props { grid-template-columns: 1fr 1fr; } .props > div { padding-left: 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--rule); } }
+@media (max-width: 760px) { .props { grid-template-columns: 1fr 1fr; } .props > div { padding-left: 0 !important; border-left: 0 !important; padding-right: 1rem; } }
 
 .serve { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .serve span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .9375rem; }
@@ -1067,4 +1067,3 @@ html[data-text="xl"] .ptitle h1 { font-size: clamp(2.3rem, 5.6vw, 5.1rem); }
 .ipane legend { font-weight: 800; letter-spacing: -0.03em; }
 .inav__n { white-space: nowrap; }
 @media (max-width: 560px) { .casefile__band { font-size: .64rem; letter-spacing: .05em; } .casefile__band span { white-space: nowrap; } .inav .btn { padding: 0 1.1em; } }
-.line--pantry { --c: var(--l-housing); }
