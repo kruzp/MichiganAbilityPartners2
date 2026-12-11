@@ -1069,7 +1069,21 @@ html[data-text="xl"] .ptitle h1 { font-size: clamp(2.3rem, 5.6vw, 5.1rem); }
 @media (max-width: 560px) { .casefile__band { font-size: .64rem; letter-spacing: .05em; } .casefile__band span { white-space: nowrap; } .inav .btn { padding: 0 1.1em; } }
 
 /* Donation wishlist (events page) */
-.wishlist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem var(--gut); }
-.wishlist > div:first-child { grid-row: span 2; }
-.wishlist .checks li { padding: .6rem 0; }
-@media (max-width: 760px) { .wishlist { grid-template-columns: 1fr; } .wishlist > div:first-child { grid-row: auto; } }
+
+#wishlist .wl-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem var(--gut); align-items: end; margin-bottom: clamp(36px, 4.5vw, 64px); }
+#wishlist .wl-title { grid-column: 1 / span 7; }
+#wishlist .wl-title h2 { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); flex-wrap: wrap; margin: 1rem 0 0; }
+#wishlist .wl-intro { grid-column: 8 / -1; }
+#wishlist .wl-intro p { margin: 0; }
+#wishlist .wl-art { flex: none; height: clamp(60px, 6.6vw, 96px); width: auto; }
+#wishlist .wishlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--gut); }
+#wishlist .wl-cat { display: flex; align-items: center; gap: .6rem; }
+#wishlist .wl-cat i { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 4px solid var(--c); }
+#wishlist .checks { border-top-color: var(--c); }
+#wishlist .wl-drop { margin-top: 2rem; padding: 1.25rem 1.25rem 1.4rem; background: var(--paper-2); border-top: 4px solid var(--ink); }
+#wishlist .wl-drop .mono { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); }
+#wishlist .wl-drop p { margin: .5rem 0 1rem; font-size: 1rem; }
+#wishlist .wl-drop__acts { display: flex; gap: .6rem; flex-wrap: wrap; }
+#wishlist .wl-art--route { height: clamp(40px, 4.6vw, 64px); }
+@media (max-width: 900px) { #wishlist .wl-title, #wishlist .wl-intro { grid-column: 1 / -1; } #wishlist .wishlist { grid-template-columns: 1fr; } }
+#wishlist .wishlist .checks li { padding: .6rem 0; }
