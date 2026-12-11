@@ -1081,7 +1081,7 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
   </div>
 </section>
 
-<section class="sec" id="wishlist">
+<section class="sec sec--alt" id="wishlist">
   <div class="wrap">
     <div class="wl-head">
       <div class="wl-title"><div class="kicker">Donate items</div><h2 class="h-l">The MAP wishlist. <svg class="wl-art wl-art--route" width="132" height="64" viewBox="0 0 132 64" style="height:clamp(40px,4.6vw,64px);width:auto;flex:none" aria-hidden="true">
