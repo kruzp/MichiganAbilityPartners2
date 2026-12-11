@@ -106,7 +106,7 @@ LINES = {
     "vets": dict(n="03", name="Veteran Services", page="veteran-services.html", c="var(--l-vets)",
                  short="Job training, placement and follow-up for Veterans facing homelessness."),
     "pantry": dict(n="04", name="Food Pantry", page="food-pantry.html", c="var(--l-evict)",
-                   short="Healthy fresh and frozen food, open to the public three days a week."),
+                   short="Healthy fresh and frozen food for MAP participants, every weekday."),
 }
 
 
@@ -147,7 +147,6 @@ def header(active):
     <div class="band__r">
       <div class="band__phones">
         <a href="tel:+17349756880"><span>Ann Arbor</span>734-975-6880</a>
-        <a href="tel:+15178415780"><span>Jackson</span>517-841-5780</a>
       </div>
       <div class="textsize" role="group" aria-label="Text size">
         <button type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button>
@@ -188,7 +187,6 @@ def header(active):
   <div class="drawer__foot">
     <a class="btn btn--paper" href="{DONATE}">Donate to MAP {ARR}</a>
     <a class="btn btn--paper" href="tel:+17349756880" style="background:transparent;color:var(--paper)">Call Ann Arbor · 734-975-6880</a>
-    <a class="btn btn--paper" href="tel:+15178415780" style="background:transparent;color:var(--paper)">Call Jackson · 517-841-5780</a>
   </div>
 </div>
 <main id="main">
@@ -226,7 +224,7 @@ def footer():
       <div class="ftr__col--wide">
         <h4>Offices</h4>
         <address><b>Ann Arbor</b>3810 Packard St., Suite 260<br>Ann Arbor, MI 48108<br><a href="tel:+17349756880">734-975-6880</a></address>
-        <address><b>Jackson</b>216 E. Biddle St., Suite 200<br>Jackson, MI 49203<br><a href="tel:+15178415780">517-841-5780</a></address>
+        <address><b>Jackson</b>216 E. Biddle St., Suite 200<br>Jackson, MI 49203</address>
         <address><a href="mailto:info@mapagency.org">info@mapagency.org</a></address>
       </div>
     </div>
@@ -508,7 +506,7 @@ home = f"""
 </section>
 """
 page("index.html", "Michigan Ability Partners — Navigation for Real Life",
-     "MAP partners with Veterans and people with disabilities in southeast Michigan on housing, representative payee, Veteran services and a public food pantry.",
+     "MAP partners with Veterans and people with disabilities in southeast Michigan on housing, representative payee, Veteran services and a food pantry for participants.",
      "home", home)
 
 
@@ -608,17 +606,17 @@ page("housing.html", "Housing — Michigan Ability Partners",
 
 pantry = program(
     "pantry", "Programs / Food Pantry",
-    "Fresh food, three days a week.",
-    "In partnership with Food Gatherers, MAP's food pantry is open to the public every Monday, Wednesday and Friday, with healthy fresh and frozen food for Washtenaw area residents.",
+    "Fresh food, every weekday.",
+    "In partnership with Food Gatherers, MAP's food pantry is open to MAP participants Monday through Friday, 10:00 AM–4:30 PM, with healthy fresh and frozen food.",
     img("pantry", 900, 1125, "Shelves stocked with food in the MAP pantry"),
     "", "Fig. MAP's food pantry, stocked with Food Gatherers.",
     """<p>Basic needs are connected. When groceries are covered, more of a fixed income can go to rent, utilities and staying housed.</p>
-<p>MAP runs a full-service pantry three days a week for participants and community members alike. Every visit is also a chance to connect with MAP's housing, payee and Veteran support.</p>""",
+<p>MAP runs a full-service pantry every weekday for the people in its programs. It serves MAP participants only and is not open to the public. Every visit is also a chance to connect with MAP's housing, payee and Veteran support.</p>""",
     "The pantry is open to",
-    ["Anyone in the Washtenaw area who needs food", "MAP participants and their households", "Neighbors stretching a fixed or limited income"],
+    ["People enrolled in MAP's housing, payee or Veteran programs", "Their households", "Participants stretching a fixed or limited income"],
     "How a pantry visit works.",
-    [("Come on a pantry day", "The pantry is open Monday, Wednesday and Friday. Call ahead if you're not sure of the hours."),
-     ("Check in with MAP staff", "A quick hello at the front desk. No referral needed."),
+    [("Come by on a weekday", "The pantry is open Monday through Friday, 10:00 AM–4:30 PM."),
+     ("Check in with MAP staff", "A quick hello at the front desk. Let staff know you're a MAP participant."),
      ("Choose your food", "Healthy fresh and frozen food, plus shelf-stable staples from Food Gatherers."),
      ("Ask about other help", "Staff can connect you with MAP's housing, payee and Veteran programs."),
      ("Come back any pantry day", "Food needs don't end after one visit, and neither does the pantry.")],
@@ -626,11 +624,11 @@ pantry = program(
   <div class="board__main">
     <div class="kicker">Board here</div>
     <h2 class="h-m">Need food this week?</h2>
-    <p>The pantry is open Monday, Wednesday and Friday. Call for pantry hours. Want to help keep the shelves full? Donations and volunteers make it possible.</p>
-    <div class="board__acts"><a class="btn btn--paper" href="tel:+17349756880">Call for pantry hours</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="get-involved.html#pantry">Support the pantry</a></div>
+    <p>The pantry is open to MAP participants Monday through Friday, 10:00 AM–4:30 PM. It is not open to the public. Want to help keep the shelves full? Donations and volunteers make it possible.</p>
+    <div class="board__acts"><a class="btn btn--paper" href="tel:+17349756880">Call the Ann Arbor office</a><a class="btn btn--paper" style="background:transparent;color:var(--paper)" href="get-involved.html#pantry">Support the pantry</a></div>
   </div>
   <div class="board__side" data-dark>
-    <div><div class="lbl">Open</div><span class="big" style="font-size:1.6rem">Mon · Wed · Fri</span></div>
+    <div><div class="lbl">Open to participants</div><span class="big" style="font-size:1.6rem">Mon–Fri · 10–4:30</span></div>
     <div><div class="lbl">Ann Arbor office</div><a class="big" style="font-size:1.6rem" href="tel:+17349756880">734-975-6880</a></div>
   </div>
 </div>""",
@@ -640,7 +638,7 @@ pantry = program(
   <div class="fact rv rv-d2"><b>79</b><span>people visit the pantry each month, on average</span></div>
 </div></div></section>""")
 page("food-pantry.html", "Food Pantry — Michigan Ability Partners",
-     "MAP's food pantry, in partnership with Food Gatherers, is open to the public Monday, Wednesday and Friday with healthy fresh and frozen food in the Washtenaw area.",
+     "MAP's food pantry, in partnership with Food Gatherers, is open to MAP participants Monday through Friday, 10:00 AM–4:30 PM, with healthy fresh and frozen food.",
      "programs", pantry)
 
 # ---- MAP Financial Services (from MAP's 2026 annual report) ----
@@ -828,7 +826,6 @@ payee = program(
   </div>
   <div class="board__side">
     <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
-    <div><div class="lbl">Jackson</div><a class="big" href="tel:+15178415780">517-841-5780</a></div>
   </div>
 </div>""",
     extra=payee_fin + payee_intake,
@@ -867,7 +864,6 @@ vets = program(
   </div>
   <div class="board__side">
     <div><div class="lbl">Ann Arbor</div><a class="big" href="tel:+17349756880">734-975-6880</a></div>
-    <div><div class="lbl">Jackson</div><a class="big" href="tel:+15178415780">517-841-5780</a></div>
   </div>
 </div>""",
     facts=f"""<section class="sec sec--tight"><div class="wrap"><div class="facts">
@@ -996,7 +992,7 @@ about = ptitle("About", "About MAP · Est. 1985", "Forty years of walking alongs
 <section class="sec sec--alt" id="board">
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Governance · 2027–28</div><h2 class="h-l">Board of Directors.</h2></div>
-    <div class="board27"><div><b>Merrill Poliner</b><span class="mono">President</span><small>Retired medical social worker</small></div><div><b>Latham Gravatt Jr.</b><span class="mono">Vice President &amp; Secretary</span><small>Michigan Medicine</small></div><div><b>Betsy Lindsley</b><span class="mono">Treasurer</span><small>Retired, Ann Arbor Housing Commission</small></div><div><b>Christy Perros</b><span class="mono">Past President</span><small>ATA</small></div><div><b>Chris Wallaker</b><span class="mono">Board Member</span><small>Attorney, Conlin, McKenney &amp; Philbrick</small></div><div><b>Randy Bath</b><span class="mono">Board Member</span><small>Community leader</small></div><div><b>Nancy Niemela</b><span class="mono">Board Member Emeritus</span><small>Retired assistant city attorney</small></div><div><b>Christina Niver</b><span class="mono">Board Member Emeritus</span><small>Community leader</small></div><div><b>Jan Little</b><span class="mono">CEO · Ex officio</span><small>Michigan Ability Partners</small></div></div>
+    <div class="board27"><div><b>Merrill Poliner</b><span class="mono">President</span><small>Retired medical social worker</small></div><div><b>Latham Gravatt Jr.</b><span class="mono">Vice President &amp; Secretary</span><small>CFO, Emergent Health Partners</small></div><div><b>Betsy Lindsley</b><span class="mono">Treasurer</span><small>Retired, Ann Arbor Housing Commission</small></div><div><b>Christy Perros</b><span class="mono">Board Member · Past President</span><small>ATA, National Title Group</small></div><div><b>Chris Wallaker</b><span class="mono">Board Member</span><small>Attorney, Conlin, McKenney &amp; Philbrick</small></div><div><b>Randy Bath</b><span class="mono">Board Member</span><small>Community leader</small></div><div><b>Nancy Niemela</b><span class="mono">Board Member Emeritus</span><small>Retired assistant city attorney</small></div><div><b>Christina Niver</b><span class="mono">Board Member Emeritus</span><small>Community leader</small></div><div><b>Jan Little</b><span class="mono">CEO · Ex officio</span><small>Michigan Ability Partners</small></div></div>
   </div>
 </section>
 <section class="sec">
@@ -1056,10 +1052,18 @@ def board_rows():
 
 TEE = """<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 30 L40 42 L18 76 L42 88 L52 74 L52 176 L148 176 L148 74 L158 88 L182 76 L160 42 L130 30 Q100 48 70 30Z" fill="var(--t)" stroke="rgba(22,32,42,.25)" stroke-width="1.5"/><g fill="var(--f)" style="color:var(--f)" font-family="Atkinson Hyperlegible Next, sans-serif">{art}</g></svg>"""
 
-ROLES = [("Board member", "Help steer MAP's direction", "Leadership"), ("Committee member", "Lend expertise to a standing committee", "Leadership"),
-         ("Office assistant", "Front-desk and admin support", "Weekday"), ("Food bank assistant", "Sort, stock and distribute food", "Weekday"),
-         ("Workshop presenter", "Music, art, yoga, meditation, financial literacy", "Residences"), ("Landscaping crew", "Gardens and grounds at MAP homes", "Seasonal"),
-         ("Fundraising & events committee", "Plan the events that fund the work", "Events"), ("Event participant", "Show up, play, and bring a friend", "Events")]
+ROLES = [("Front desk attendant", "Greet visitors and help the office run. Training with Ann", "Weekday"),
+         ("Food bank assistant", "Sort, stock and distribute food", "Weekday"),
+         ("Office, data entry & mailings", "Behind-the-scenes admin support", "Weekday"),
+         ("Programs & services support", "Ask for Sharae about current openings", "Programs"),
+         ("Community Impact Days", "Clean-ups at MAP properties. Ask Mike for dates", "Seasonal"),
+         ("Workshop presenter", "Music, art, yoga, meditation, financial literacy", "Residences"),
+         ("Event volunteer", "Match My Mocha, Bowling & Billiards, Cornhole, PickleFest", "Events"),
+         ("Events planning committee", "Plan the events that fund the work", "Events"),
+         ("Fundraising & donor outreach", "Help grow support for MAP", "Giving"),
+         ("Outreach & community engagement", "Tell neighbors and groups about MAP", "Community"),
+         ("Skills-based help", "IT, photography, design, writing, translation, food prep, repairs", "Skills"),
+         ("Board member", "Help steer MAP's direction. Subject to board approval", "Leadership")]
 roles_html = "".join(f'<div class="role"><div><b>{a}</b><span>{b}</span></div><span class="mono">{c}</span></div>' for a, b, c in ROLES)
 
 involved = ptitle("Get involved", "Get involved", "There's a stop on this line for you.",
@@ -1070,7 +1074,7 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
     <div class="give">
       <div class="give__card give__card--feature"><span class="mono">Fastest</span><h3 style="font-size:2rem">Give online</h3><p>A secure gift through our donation partner goes straight to housing, payee and Veteran programs.</p><a class="btn btn--paper" href="{DONATE}">Donate now {ARR}</a></div>
       <div class="give__card"><span class="mono">By mail</span><h3>Send a check</h3><p>Payable to Michigan Ability Partners<br>3810 Packard St., Suite 260<br>Ann Arbor, MI 48108</p></div>
-      <div class="give__card"><span class="mono">In kind</span><h3>Donate new items</h3><p>See the current list of household and personal items our participants need.</p><a class="tlink" href="{INKIND_PDF}">Needed items (PDF)</a></div>
+      <div class="give__card"><span class="mono">In kind</span><h3>Donate new items</h3><p>See the current list of household and personal items our participants need.</p><a class="tlink" href="events.html#wishlist">See the wishlist</a></div>
       <div class="give__card"><span class="mono">Organize</span><h3>Host a drive</h3><p>Rally friends or coworkers around a fundraiser or supplies drive.</p><a class="tlink" href="mailto:info@mapagency.org?subject=Host%20an%20event%20with%20MAP">info@mapagency.org</a></div>
       <div class="give__card"><span class="mono">Speak up</span><h3>Advocate</h3><p>Use your voice for housing and disability policy that works.</p><a class="tlink" href="{OLD}/advocate">How to advocate</a></div>
     </div>
@@ -1084,7 +1088,7 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
       <div class="kicker rv">Food pantry</div>
       <div class="pantry__n rv" style="margin:1rem 0 .75rem">19,736<small>meals</small></div>
       <h2 class="h-m rv" style="margin-bottom:1rem">of food went out from MAP's pantry in 2025.</h2>
-      <p class="rv">That's 24,225 pounds, with 79 people a month on average. In partnership with Food Gatherers, the pantry is open to the public Monday, Wednesday and Friday. Volunteers sort, stock and hand out food, and donations keep the shelves full all year.</p>
+      <p class="rv">That's 24,225 pounds, with 79 people a month on average. In partnership with Food Gatherers, the pantry serves MAP participants Monday through Friday. Volunteers sort, stock and hand out food, and donations keep the shelves full all year.</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Food%20pantry%20donation">Donate food {ARR}</a><a class="btn btn--ghost" href="food-pantry.html">About the pantry</a></div>
     </div>
   </div>
@@ -1100,7 +1104,8 @@ involved = ptitle("Get involved", "Get involved", "There's a stop on this line f
     <div class="split">
       <div><div class="kicker">Volunteer</div><h2 class="h-l" style="margin:1rem 0 1.25rem">Pick your role.</h2>
         <p>Individuals, companies, congregations and neighborhood groups all have a place. Invite MAP to speak, arrange a day of service, or schedule a beautification day at one of our properties.</p>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="mailto:info@mapagency.org?subject=Volunteering%20with%20MAP">Email to volunteer</a><a class="btn btn--ghost" href="tel:+17349756880">734-975-6880</a></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="docs/MAP-Volunteer-Application.pdf">Volunteer application (PDF)</a><a class="btn btn--ghost" href="mailto:info@mapagency.org?subject=Volunteering%20with%20MAP">Email to volunteer</a><a class="btn btn--ghost" href="tel:+17349756880">734-975-6880</a></div>
+        <p class="muted" style="font-size:1rem;margin-top:1rem">Fill out the one-page application and email it to info@mapagency.org or bring it to the Ann Arbor office.</p>
       </div>
       <div class="roles">{roles_html}</div>
     </div>
@@ -1300,6 +1305,16 @@ events = ptitle("Events &amp; tickets", "2027 season", "Every event moves someon
   </div>
 </section>
 
+<section class="sec" id="wishlist">
+  <div class="wrap split">
+    <div><div class="kicker">Donate items</div><h2 class="h-l" style="margin:1rem 0 1.25rem">The MAP wishlist.</h2>
+      <p>New, everyday items help MAP participants set up and keep a home. Call the Ann Arbor office to arrange a drop-off, or give online and MAP will buy what's needed most.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn" href="tel:+17349756880">Call to drop off</a><a class="btn btn--ghost" href="{DONATE}">Give online</a></div>
+    </div>
+    <div class="wishlist"><div><h3 class="h-s">Living basics</h3><ul class="checks"><li>Can openers</li><li>Paper towels</li><li>Toilet paper</li><li>Trash bags (13 gallon)</li><li>Kleenex</li><li>Laundry detergent</li><li>Cooking oil</li><li>Disinfecting wipes</li><li>Canned soup or veggies</li><li>Shelf-stable or powdered milk</li></ul></div><div><h3 class="h-s">Health &amp; wellness</h3><ul class="checks"><li>Hand soap</li><li>Shampoo &amp; conditioner</li><li>Toothpaste &amp; toothbrushes</li><li>Shaving cream</li><li>Disposable shavers</li><li>Hairbrushes &amp; combs</li><li>Deodorant</li></ul></div><div><h3 class="h-s">Comforts</h3><ul class="checks"><li>Handwarmers</li><li>$10 local coffee shop gift cards</li><li>Prepaid AATA bus passes</li></ul></div></div>
+  </div>
+</section>
+
 <section class="sec sec--tight">
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem">
     <div><div class="kicker" style="margin-bottom:.75rem">For businesses</div><h2 class="h-m">Put your name on a lane, a morning or a home.</h2></div>
@@ -1450,7 +1465,7 @@ STORIES = [
     ("housing", "key", "Keys in hand", "98%", "of housing participants stayed in permanent housing."),
     ("payee", "budget", "Bills paid first", "99.4%", "of Representative Payee participants kept their housing."),
     ("vets", "vets", "Back to work", "100%", "of Veteran participants kept or grew their income."),
-    ("pantry", "pantry", "Fresh food, three days a week", "19,736", "meals went out from MAP's food pantry in 2025."),
+    ("pantry", "pantry", "Fresh food, every weekday", "19,736", "meals went out from MAP's food pantry in 2025."),
 ]
 
 

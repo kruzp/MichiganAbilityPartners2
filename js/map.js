@@ -112,10 +112,10 @@
   var ROUTES = {
     pantry: {
       line: "pantry", c: "var(--l-evict)", code: "Line 04 · Food Pantry", title: "MAP Food Pantry",
-      lede: "Healthy fresh and frozen food, open to the public Monday, Wednesday and Friday, in partnership with Food Gatherers.",
-      stops: [["Come on a pantry day", "Stop 1"], ["Check in", "Stop 2"], ["Choose your food", "Stop 3"], ["Food on the table", "Destination"]],
-      bring: ["Nothing required. No referral needed", "Bags for carrying food home help"],
-      first: "Call the Ann Arbor office for pantry hours, then come by on a Monday, Wednesday or Friday.",
+      lede: "Healthy fresh and frozen food for MAP participants, Monday through Friday, 10:00 AM–4:30 PM, in partnership with Food Gatherers.",
+      stops: [["Come by on a weekday", "Stop 1"], ["Check in", "Stop 2"], ["Choose your food", "Stop 3"], ["Food on the table", "Destination"]],
+      bring: ["The pantry is for MAP participants, not the general public", "Bags for carrying food home help"],
+      first: "If you're a MAP participant, come by any weekday between 10:00 AM and 4:30 PM. Not in a MAP program yet? Call the Ann Arbor office to ask about getting connected.",
       cta: ["About the pantry", "food-pantry.html"]
     },
     housing: {

@@ -1067,3 +1067,9 @@ html[data-text="xl"] .ptitle h1 { font-size: clamp(2.3rem, 5.6vw, 5.1rem); }
 .ipane legend { font-weight: 800; letter-spacing: -0.03em; }
 .inav__n { white-space: nowrap; }
 @media (max-width: 560px) { .casefile__band { font-size: .64rem; letter-spacing: .05em; } .casefile__band span { white-space: nowrap; } .inav .btn { padding: 0 1.1em; } }
+
+/* Donation wishlist (events page) */
+.wishlist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem var(--gut); }
+.wishlist > div:first-child { grid-row: span 2; }
+.wishlist .checks li { padding: .6rem 0; }
+@media (max-width: 760px) { .wishlist { grid-template-columns: 1fr; } .wishlist > div:first-child { grid-row: auto; } }
