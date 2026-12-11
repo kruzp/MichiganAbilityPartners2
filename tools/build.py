@@ -128,7 +128,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/map.css?v=20261211">
 <script>try{{var t=localStorage.getItem('map-text');if(t)document.documentElement.dataset.text=t}}catch(e){{}}</script>
 </head>
 <body>
@@ -236,7 +236,7 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="js/map.js" defer></script>
+<script src="js/map.js?v=20261211" defer></script>
 </body>
 </html>
 """
@@ -1308,7 +1308,7 @@ events = ptitle("Events &amp; tickets", "2027 season", "Every event moves someon
 <section class="sec" id="wishlist">
   <div class="wrap">
     <div class="wl-head">
-      <div class="wl-title"><div class="kicker">Donate items</div><h2 class="h-l">The MAP wishlist. <svg class="wl-art wl-art--route" viewBox="0 0 132 64" aria-hidden="true">
+      <div class="wl-title"><div class="kicker">Donate items</div><h2 class="h-l">The MAP wishlist. <svg class="wl-art wl-art--route" width="132" height="64" viewBox="0 0 132 64" style="height:clamp(40px,4.6vw,64px);width:auto;flex:none" aria-hidden="true">
   <path d="M8 32 H46" stroke="var(--l-housing)" stroke-width="8" stroke-linecap="round"/>
   <path d="M46 32 H84" stroke="var(--l-payee)" stroke-width="8"/>
   <path d="M84 32 H118" stroke="var(--l-evict)" stroke-width="8" stroke-linecap="round"/>
